@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Theme tokens for the shadcn-style components (light by default). */
+:root {
+  --background: 244 239 231;
+  --foreground: 28 18 23;
+  --card: 251 248 243;
+  --card-foreground: 28 18 23;
+  --muted: 233 225 213;
+  --muted-foreground: 107 95 99;
+  --border: 226 216 204;
+  --ring: 90 0 48;
+  --chart-1: 90 0 48;
+  --chart-2: 176 71 111;
+  --chart-3: 201 150 58;
+  --chart-4: 74 104 120;
+  --chart-5: 120 140 100;
+  /* shadcn colour names used inside component CSS */
+  --color-background: rgb(var(--background));
+  --color-foreground: rgb(var(--foreground));
+  --color-card: rgb(var(--card));
+  --color-card-foreground: rgb(var(--card-foreground));
+  --color-muted: rgb(var(--muted));
+  --color-muted-foreground: rgb(var(--muted-foreground));
+  --color-border: rgb(var(--border));
+  --color-ring: rgb(var(--ring));
+}
+
+/* Ink frosted glass: scope this class around a section to switch its tokens to dark. */
+.theme-ink {
+  --background: 90 0 48;
+  --foreground: 244 239 231;
+  --card: 28 18 23;
+  --card-foreground: 244 239 231;
+  --muted: 52 36 44;
+  --muted-foreground: 205 192 196;
+  --border: 255 255 255;
+  --ring: 244 239 231;
+  --chart-1: 176 71 111;
+  --chart-2: 226 177 60;
+  --chart-3: 120 170 150;
+  --chart-4: 150 175 230;
+  --chart-5: 230 150 120;
+  --color-background: rgb(var(--background));
+  --color-foreground: rgb(var(--foreground));
+  --color-card: rgb(var(--card));
+  --color-card-foreground: rgb(var(--card-foreground));
+  --color-muted: rgb(var(--muted));
+  --color-muted-foreground: rgb(var(--muted-foreground));
+  --color-border: rgb(var(--border));
+  --color-ring: rgb(var(--ring));
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  background-color: #f4efe7;
+  font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+a,
+button {
+  touch-action: manipulation;
+}
+
+@keyframes island-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.7) translateY(3px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    filter: blur(0);
+  }
+}
+

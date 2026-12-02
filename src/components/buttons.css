@@ -1,0 +1,116 @@
+:root {
+  --btn-page: #f4efe7;
+  --btn-ink: #1c1217;
+  --btn-accent: #5a0030;
+}
+
+/* The ink button: outlined pill with an accent disc that floods the pill on hover/focus */
+.vm-cta {
+  --vm-cta-mark: 34px;
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  height: 44px;
+  padding-inline: 20px 5px;
+  overflow: hidden;
+  border: 1px solid rgb(28 18 23 / 0.4);
+  border-radius: 999px;
+  color: var(--btn-ink);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition:
+    color 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.vm-cta::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  right: calc(5px + var(--vm-cta-mark) / 2);
+  width: var(--vm-cta-mark);
+  height: var(--vm-cta-mark);
+  margin: calc(var(--vm-cta-mark) / -2) calc(var(--vm-cta-mark) / -2) 0 0;
+  border-radius: 50%;
+  background: var(--btn-ink);
+  transform: scale(0);
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.vm-cta-mark {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--vm-cta-mark);
+  height: var(--vm-cta-mark);
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--btn-accent);
+  color: var(--btn-page);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.vm-cta-arrow {
+  position: absolute;
+  width: 44%;
+  height: 44%;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.vm-cta-arrow-in {
+  transform: translateX(-160%);
+}
+
+.vm-cta:disabled {
+  opacity: 0.4;
+}
+
+@media (hover: hover) {
+  .vm-cta:not(:disabled):hover {
+    border-color: var(--btn-ink);
+    color: var(--btn-page);
+  }
+
+  .vm-cta:not(:disabled):hover::before {
+    transform: scale(14);
+  }
+
+  .vm-cta:not(:disabled):hover .vm-cta-mark {
+    transform: scale(1.06);
+  }
+
+  .vm-cta:not(:disabled):hover .vm-cta-arrow-out {
+    transform: translateX(160%);
+  }
+
+  .vm-cta:not(:disabled):hover .vm-cta-arrow-in {
+    transform: translate(0, 0);
+  }
+}
+
+.vm-cta-diagonal .vm-cta-arrow-in {
+  transform: translate(-160%, 160%);
+}
+
+@media (hover: hover) {
+  .vm-cta-diagonal:not(:disabled):hover .vm-cta-arrow-out {
+    transform: translate(160%, -160%);
+  }
+}
+
+.vm-cta:focus-visible {
+  border-color: var(--btn-ink);
+  color: var(--btn-page);
+  outline: 2px solid var(--btn-accent);
+  outline-offset: 3px;
+}
+
+.vm-cta:focus-visible::before {
+  transform: scale(14);
+}

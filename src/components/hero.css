@@ -1,0 +1,415 @@
+[data-slot='hero'],
+.vm-hero {
+  --color-vm-page: #f4efe7;
+  --color-vm-ink: #1c1217;
+  --color-vm-accent: #5a0030;
+  --color-vm-muted: #77716e;
+  --color-vm-paper: #efe5e9;
+
+  --font-vm-display: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-vm-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-vm-mono: 'IBM Plex Mono', ui-monospace, 'Courier New', monospace;
+}
+
+.bg-vm-page {
+  background-color: var(--color-vm-page);
+}
+.bg-vm-ink {
+  background-color: var(--color-vm-ink);
+}
+.bg-vm-accent {
+  background-color: var(--color-vm-accent);
+}
+.text-vm-page {
+  color: var(--color-vm-page);
+}
+.text-vm-page\/70 {
+  color: color-mix(in oklab, var(--color-vm-page) 70%, transparent);
+}
+.text-vm-ink {
+  color: var(--color-vm-ink);
+}
+.text-vm-accent {
+  color: var(--color-vm-accent);
+}
+.text-vm-muted {
+  color: var(--color-vm-muted);
+}
+.border-vm-accent {
+  border-color: var(--color-vm-accent);
+}
+.ring-vm-page {
+  --tw-ring-color: var(--color-vm-page);
+}
+.font-vm-display {
+  font-family: var(--font-vm-display);
+}
+.font-vm-sans {
+  font-family: var(--font-vm-sans);
+}
+.font-vm-mono {
+  font-family: var(--font-vm-mono);
+}
+
+.vm-hero {
+  --vm-gutter: 16px;
+  --vm-nav-clear: 130px;
+  --vm-w: min(100cqw - 2 * var(--vm-gutter), 1440px);
+  container-type: inline-size;
+  min-height: 100svh;
+  overflow: clip;
+}
+
+@media (min-width: 640px) {
+  .vm-hero {
+    --vm-gutter: 24px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .vm-hero {
+    --vm-gutter: 40px;
+  }
+}
+
+.vm-wrap {
+  width: var(--vm-w);
+  margin-inline: auto;
+}
+
+.vm-letter-mask {
+  clip-path: inset(var(--vm-mask-top, 0.015em) -0.25em var(--vm-mask-bottom, 0.015em) -0.25em);
+}
+
+.vm-splash-name {
+  width: min(88vw, 170svh);
+  max-height: 78%;
+  height: auto;
+  overflow: visible;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vm-splash {
+    display: none;
+  }
+}
+
+.vm-has-cursor,
+.vm-has-cursor * {
+  cursor: none;
+}
+
+/* Stage: phones and tablets stack figure then intro in a single column; the top padding clears
+   the fixed Dynamic Island navbar so it never overlaps the giant name */
+.vm-stage {
+  padding-block: var(--vm-nav-clear) 40px;
+}
+
+.vm-canvas {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    'figure'
+    'intro';
+  row-gap: 40px;
+}
+
+.vm-figure {
+  grid-area: figure;
+  position: relative;
+  container-type: inline-size;
+}
+
+.vm-layer {
+  display: contents;
+}
+
+.vm-name {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  line-height: 0.8;
+}
+
+.vm-name-first,
+.vm-name-last {
+  letter-spacing: 0.02em;
+}
+
+.vm-name-first {
+  font-size: 22cqw;
+  margin-left: -0.039em;
+}
+
+.vm-name-last {
+  align-self: flex-end;
+  font-size: 19cqw;
+  margin-right: -0.05em;
+}
+
+.vm-figure::after {
+  content: '';
+  display: block;
+  width: 58cqw;
+  height: 60cqw;
+  margin: 3cqw 0 0 auto;
+  border-radius: 10px 10px 0 0;
+  background: var(--color-vm-paper);
+}
+
+.vm-founder {
+  position: absolute;
+  z-index: 1;
+  top: 9cqw;
+  left: -1cqw;
+  height: calc(100% - 9cqw);
+  width: auto;
+  max-width: none;
+  aspect-ratio: 220 / 282;
+}
+
+.vm-founder-photo {
+  display: block;
+  object-fit: cover;
+  object-position: 50% 100%;
+}
+
+.vm-founder > .vm-founder-photo {
+  width: 100%;
+  height: 100%;
+}
+
+.vm-layer-base .vm-founder-photo {
+  filter: grayscale(1);
+}
+
+
+.vm-intro {
+  grid-area: intro;
+}
+
+.vm-founder-details {
+  margin-top: 36px;
+  max-width: 280px;
+}
+
+.vm-founder-name {
+  font-size: 17px;
+}
+
+.vm-founder-title {
+  margin-top: 4px;
+  font-size: 13px;
+}
+
+.vm-founder-stats {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 18px 22px;
+  margin-top: 18px;
+}
+
+.vm-founder-value {
+  font-size: 20px;
+  line-height: 1.1;
+}
+
+.vm-founder-label {
+  margin-top: 4px;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.vm-intro-roles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75em;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  margin-bottom: 14px;
+}
+
+.vm-intro-headline {
+  font-size: 24px;
+  line-height: 1.14;
+  letter-spacing: -0.01em;
+  margin-bottom: 22px;
+}
+
+.vm-intro-rule {
+  width: 52px;
+  height: 2px;
+  margin-bottom: 22px;
+}
+
+@media (min-width: 640px) {
+  .vm-canvas {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      'figure figure'
+      'intro intro';
+    column-gap: 32px;
+  }
+
+  .vm-figure::after {
+    height: 46cqw;
+  }
+}
+
+/* Landscape desktop: the full ink-spotlight composition */
+@media (min-width: 1024px) and (min-aspect-ratio: 5/4) {
+  .vm-hero {
+    display: grid;
+    grid-template-rows: auto 1fr;
+  }
+
+  .vm-stage {
+    position: relative;
+    min-height: calc(var(--vm-w) * 560 / 1440 + 40px + var(--vm-nav-clear));
+    padding: 0;
+  }
+
+  .vm-canvas {
+    --vm-u: max(min(100cqw / 1280, (100cqh - 40px) / 560), 100cqw / 1600);
+    --vm-slack: max(0px, 100cqh - 620 * var(--vm-u));
+    --vm-head: calc(55 * var(--vm-u));
+    --vm-founder-max: max(700 * var(--vm-u), 600px);
+    --vm-founder-left: max(100cqw - 1070 * var(--vm-u), 221px);
+    --vm-top: max(
+      var(--vm-nav-clear) + 10 * var(--vm-u) + var(--vm-slack) * 0.15,
+      100cqh - var(--vm-founder-max) - var(--vm-head)
+    );
+    --vm-founder-h: min(100cqh - var(--vm-top) - var(--vm-head), var(--vm-founder-max));
+    --vm-last-top: calc(var(--vm-top) + 230 * var(--vm-u));
+    position: absolute;
+    inset: 0;
+    display: block;
+    container-type: size;
+  }
+
+  .vm-figure {
+    display: contents;
+  }
+
+  .vm-layer {
+    position: absolute;
+    inset: 0;
+    display: block;
+    pointer-events: none;
+  }
+
+  .vm-layer-name {
+    z-index: 0;
+  }
+
+  .vm-layer-founder {
+    z-index: 2;
+  }
+
+  .vm-layer-base {
+    --vm-spot: radial-gradient(
+      circle var(--vm-spot-r, 0px) at var(--vm-spot-x, 0px) var(--vm-spot-y, 0px),
+      transparent calc(var(--vm-spot-r, 0px) - 1px),
+      #000 calc(var(--vm-spot-r, 0px) + 1px)
+    );
+    mask-image: var(--vm-spot);
+    -webkit-mask-image: var(--vm-spot);
+  }
+
+  .vm-layer-ink {
+    --vm-spot: radial-gradient(
+      circle var(--vm-spot-r, 0px) at var(--vm-spot-x, 0px) var(--vm-spot-y, 0px),
+      #000 calc(var(--vm-spot-r, 0px) + 1px),
+      transparent calc(var(--vm-spot-r, 0px) + 2px)
+    );
+    mask-image: var(--vm-spot);
+    -webkit-mask-image: var(--vm-spot);
+  }
+
+  .vm-name {
+    --vm-mask-top: 0.115em;
+    --vm-mask-bottom: 0.115em;
+    position: static;
+    display: block;
+    line-height: 1;
+  }
+
+  .vm-name-first,
+  .vm-name-last {
+    position: absolute;
+    white-space: nowrap;
+  }
+
+  .vm-name-first {
+    top: calc(var(--vm-top) - 0.136em);
+    left: -0.039em;
+    margin: 0;
+    font-size: calc(245 * var(--vm-u));
+  }
+
+  .vm-name-last {
+    top: calc(var(--vm-last-top) - 0.136em);
+    right: -0.05em;
+    margin: 0;
+    font-size: calc(205 * var(--vm-u));
+  }
+
+  .vm-figure::after {
+    display: none;
+  }
+
+  .vm-founder {
+    z-index: 2;
+    top: calc(100% - var(--vm-founder-h));
+    left: var(--vm-founder-left);
+    height: var(--vm-founder-h);
+  }
+
+  .vm-intro {
+    display: contents;
+  }
+
+  .vm-intro-roles,
+  .vm-intro-headline,
+  .vm-intro-rule {
+    position: absolute;
+    z-index: 3;
+    margin: 0;
+  }
+
+  .vm-intro-headline {
+    top: var(--vm-last-top);
+    left: 0;
+    width: calc(250 * var(--vm-u));
+    font-size: max(19px, 26 * var(--vm-u));
+    line-height: 1.12;
+  }
+
+  .vm-intro-rule {
+    top: calc(var(--vm-last-top) + 74 * var(--vm-u));
+    left: 0;
+    width: calc(52 * var(--vm-u));
+  }
+
+  .vm-founder-details {
+    position: absolute;
+    z-index: 3;
+    top: calc(var(--vm-last-top) + 100 * var(--vm-u));
+    left: 0;
+    width: calc(250 * var(--vm-u));
+    margin: 0;
+  }
+
+  .vm-intro-roles {
+    top: calc(var(--vm-last-top) + 170 * var(--vm-u));
+    right: 0;
+    justify-content: flex-end;
+    gap: 0.4em 0.55em;
+    font-size: max(10px, 11 * var(--vm-u));
+    letter-spacing: 0.15em;
+  }
+
+}
+
+/* The ink button (.vm-cta*) now lives in ./buttons.css, shared with Navbar.jsx */

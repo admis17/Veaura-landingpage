@@ -1,0 +1,466 @@
+import { useEffect, useRef, useState } from 'react'
+import { animate, motion, useInView } from 'motion/react'
+import { ArrowUpRight, Bell, LayoutGrid, Repeat, Search, ShieldCheck, Users } from 'lucide-react'
+import './dashboard.css'
+
+const EASE = [0.16, 1, 0.3, 1]
+
+const parseStat = (value) => {
+  const [, digits, suffix] = value.match(/^([\d.]+)(.*)$/)
+  return { num: parseFloat(digits), decimals: (digits.split('.')[1] || '').length, suffix }
+}
+
+const StatCard = ({ value, label, index }) => {
+  const ref = useRef(null)
+  const numberRef = useRef(null)
+  const inView = useInView(ref, { once: true, margin: '0px 0px -10% 0px' })
+  const { num, decimals, suffix } = parseStat(value)
+
+  useEffect(() => {
+    if (!inView || !numberRef.current) return
+    const controls = animate(0, num, {
+      duration: 1.6,
+      ease: EASE,
+      onUpdate: (current) => {
+        numberRef.current.textContent = current.toFixed(decimals) + suffix
+      },
+    })
+    return () => controls.stop()
+  }, [inView, num, decimals, suffix])
+
+  return (
+    <motion.div
+      ref={ref}
+      initial={{ opacity: 0, y: 16 }}
+      animate={inView ? { opacity: 1, y: 0 } : undefined}
+      transition={{ duration: 0.7, ease: EASE, delay: index * 0.1 }}
+    >
+      <dt ref={numberRef} className="text-3xl font-medium tracking-tight text-ink sm:text-4xl">
+        {value}
+      </dt>
+      <dd className="mt-2 text-sm leading-snug text-ink/60">{label}</dd>
+    </motion.div>
+  )
+}
+
+const STATS = [
+  { value: '1M+', label: "Founder's YouTube subscribers" },
+  { value: '200K', label: "Founder's Instagram followers" },
+  { value: '340+', label: 'Qualified real estate leads in one campaign' },
+  { value: '4.7×', label: 'Best return on ad spend delivered' },
+]
+
+const COMPARISON = [
+  { topic: 'The promise', typical: '"We\'ll post daily"', veaura: 'Brand transformation' },
+  { topic: 'Pricing logic', typical: 'Justify a low cost', veaura: 'Priced on outcomes, not hours' },
+  { topic: 'Relationship', typical: 'Vendor', veaura: 'Growth partner' },
+  { topic: 'Content', typical: 'Volume', veaura: 'Strategy-first storytelling' },
+  { topic: 'Reporting', typical: 'Monthly PDF of followers', veaura: 'Weekly insights on leads and ROI' },
+  { topic: 'Who handles you', typical: 'Junior interns', veaura: 'Specialists, with founder oversight' },
+]
+
+const CASE_RINGS = [
+  { value: 0.42, centre: '−42%', label: 'Cost per lead', caption: 'Elara Properties, against before' },
+  { value: 0.68, centre: '+68%', label: 'Weekend footfall', caption: 'The Grand Table' },
+]
+
+const CASE_METERS = [
+  {
+    label: 'Revenue attributed to ads',
+    rows: [
+      { name: 'Elara Properties', display: '₹12.8L', percent: 100 },
+      { name: 'The Grand Table', display: '₹4.2L', percent: 33 },
+    ],
+  },
+  {
+    label: 'Return on ad spend',
+    rows: [
+      { name: 'Elara Properties', display: '4.7×', percent: 100 },
+      { name: 'The Grand Table', display: '4.1×', percent: 87 },
+    ],
+  },
+]
+
+const CHANNELS = ['Instagram', 'Facebook', 'LinkedIn', 'YouTube', 'Meta Ads', 'Google Ads']
+
+const SERVICE_COVERAGE = [
+  { service: 'Social media management', channels: ['Instagram', 'Facebook', 'LinkedIn', 'YouTube'] },
+  { service: 'Content & reels', channels: [] },
+  { service: 'Paid ads & lead generation', channels: ['Meta Ads', 'Google Ads'] },
+  { service: 'Brand identity & strategy', channels: [] },
+  { service: 'Influencer marketing', channels: [] },
+]
+
+const APPROVALS = [
+  { title: 'Founder oversight', text: 'Every specialist works with the founder reviewing the project.' },
+  { title: 'Strategy sign-off', text: 'Nothing is posted without a reason tied to your goals.' },
+]
+
+const NAV = [
+  { id: 'overview', label: 'Overview', icon: LayoutGrid, topics: [] },
+  { id: 'team', label: 'Team', icon: Users, topics: ['Who handles you', 'Relationship'] },
+  { id: 'delivery', label: 'Delivery', icon: Repeat, topics: ['The promise', 'Content', 'Reporting'] },
+  { id: 'commercial', label: 'Commercial', icon: ShieldCheck, topics: ['Pricing logic', 'Relationship'] },
+]
+
+const Eyebrow = ({ children }) => (
+  <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-maroon">
+    <span aria-hidden className="h-px w-8 bg-maroon" />
+    {children}
+  </p>
+)
+
+const HighlightWord = ({ children }) => (
+  <span className="inline-block rounded-[0.14em] bg-maroon px-[0.12em] py-[0.02em] leading-[0.95] text-pearl">
+    {children}
+  </span>
+)
+
+const GLASS = 'border border-pearl/10 bg-pearl/[0.06] backdrop-blur-xl'
+
+const useReveal = (margin = '0px 0px -10% 0px') => {
+  const ref = useRef(null)
+  const inView = useInView(ref, { once: true, margin })
+  return [ref, inView]
+}
+
+const Ring = ({ value, centre, label, caption }) => {
+  const [ref, inView] = useReveal()
+  const radius = 34
+
+  return (
+    <div ref={ref} className="flex min-w-0 flex-col items-center text-center">
+      <div className="relative h-40 w-40">
+        <svg viewBox="0 0 88 88" className="h-full w-full -rotate-90" aria-hidden>
+          <circle cx="44" cy="44" r={radius} fill="none" stroke="rgba(244,239,231,0.12)" strokeWidth="7" />
+          <motion.circle
+            cx="44"
+            cy="44"
+            r={radius}
+            fill="none"
+            stroke="#F4EFE7"
+            strokeWidth="7"
+            strokeLinecap="round"
+            initial={{ pathLength: 0 }}
+            animate={inView ? { pathLength: value } : undefined}
+            transition={{ duration: 1.4, ease: EASE, delay: 0.2 }}
+          />
+        </svg>
+        <p className="absolute inset-0 flex items-center justify-center text-2xl font-medium">{centre}</p>
+      </div>
+      <p className="mt-5 text-lg font-medium">{label}</p>
+      <p className="mt-1 text-sm text-pearl/55">{caption}</p>
+    </div>
+  )
+}
+
+const Meter = ({ label, rows }) => {
+  const [ref, inView] = useReveal()
+
+  return (
+    <div ref={ref}>
+      <p className="text-sm font-medium">{label}</p>
+      <div className="mt-3 space-y-3">
+        {rows.map((row, index) => (
+          <div key={row.name}>
+            <div className="flex items-baseline justify-between gap-3 text-xs">
+              <span className="text-pearl/60">{row.name}</span>
+              <span className="font-medium">{row.display}</span>
+            </div>
+            <div className="mt-1.5 h-2 rounded-full bg-pearl/10">
+              <motion.div
+                className="h-full origin-left rounded-full bg-pearl"
+                style={{ width: `${row.percent}%` }}
+                initial={{ scaleX: 0 }}
+                animate={inView ? { scaleX: 1 } : undefined}
+                transition={{ duration: 1, ease: EASE, delay: 0.2 + index * 0.15 }}
+              />
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+const HeatMap = () => {
+  const [ref, inView] = useReveal()
+
+  return (
+    <div ref={ref} className={`h-full min-h-0 overflow-hidden rounded-2xl p-5 ${GLASS}`}>
+      <div className="overflow-x-auto">
+        <div className="min-w-[420px]">
+          <div className="grid grid-cols-[minmax(0,9rem)_repeat(6,minmax(0,1fr))] gap-1.5 text-[10px] uppercase tracking-[0.12em] text-pearl/45">
+            <span />
+            {CHANNELS.map((channel) => (
+              <span key={channel} className="truncate text-center">
+                {channel}
+              </span>
+            ))}
+          </div>
+          {SERVICE_COVERAGE.map((row, rowIndex) => (
+            <div
+              key={row.service}
+              className="mt-1.5 grid grid-cols-[minmax(0,9rem)_repeat(6,minmax(0,1fr))] items-center gap-1.5"
+            >
+              <span className="truncate pr-2 text-xs text-pearl/70">{row.service}</span>
+              {CHANNELS.map((channel, colIndex) => {
+                const covered = row.channels.includes(channel)
+                return (
+                  <motion.span
+                    key={channel}
+                    className={`h-7 rounded-md ${covered ? 'bg-pearl' : 'bg-pearl/[0.07]'}`}
+                    initial={{ opacity: 0 }}
+                    animate={inView ? { opacity: 1 } : undefined}
+                    transition={{ duration: 0.4, ease: EASE, delay: 0.1 + rowIndex * 0.05 + colIndex * 0.03 }}
+                  />
+                )
+              })}
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  )
+}
+
+const PanelHeader = ({ title, text }) => (
+  <div className="mb-5 shrink-0">
+    <h3 className="text-xl font-medium tracking-tight sm:text-2xl">{title}</h3>
+    <p className="mt-1 text-sm text-pearl/55">{text}</p>
+  </div>
+)
+
+const ComparisonDashboard = () => {
+  const [sectionId, setSectionId] = useState('overview')
+  const [query, setQuery] = useState('')
+  const scrollRef = useRef(null)
+
+  const needle = query.trim().toLowerCase()
+
+  const jumpTo = (id) => {
+    const el = scrollRef.current
+    const index = NAV.findIndex((item) => item.id === id)
+    setSectionId(id)
+    el?.scrollTo({ top: index * el.clientHeight, behavior: 'smooth' })
+  }
+
+  const handleScroll = () => {
+    const el = scrollRef.current
+    if (!el || !el.clientHeight) return
+    const index = Math.min(NAV.length - 1, Math.round(el.scrollTop / el.clientHeight))
+    setSectionId(NAV[index].id)
+  }
+
+  const topicTable = (item) => {
+    const rows = COMPARISON.filter(
+      (row) =>
+        item.topics.includes(row.topic) &&
+        `${row.topic} ${row.typical} ${row.veaura}`.toLowerCase().includes(needle),
+    )
+    return (
+      <div className={`flex h-full min-h-0 flex-col rounded-2xl p-5 ${GLASS}`}>
+        <div className="flex shrink-0 items-center justify-between gap-4">
+          <p className="text-sm font-medium">Comparison</p>
+          <p className="text-xs text-pearl/50">
+            {rows.length} of {item.topics.length} topics
+          </p>
+        </div>
+        <div className="mt-4 min-h-0 flex-1 overflow-auto">
+          <table className="w-full min-w-[360px] border-collapse text-left text-sm">
+            <thead>
+              <tr className="text-xs uppercase tracking-[0.14em] text-pearl/45">
+                <th className="pb-2 font-medium">Topic</th>
+                <th className="pb-2 font-medium">Typical agency</th>
+                <th className="pb-2 font-medium text-pearl">Veauraa Media</th>
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((row) => (
+                <tr key={row.topic} className="border-t border-pearl/10">
+                  <th className="py-3 pr-4 font-medium">{row.topic}</th>
+                  <td className="py-3 pr-4 text-pearl/55">{row.typical}</td>
+                  <td className="py-3">
+                    <span className="inline-flex items-center gap-2 rounded-full bg-maroon px-3 py-1 text-xs font-medium">
+                      <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-pearl" />
+                      {row.veaura}
+                    </span>
+                  </td>
+                </tr>
+              ))}
+              {rows.length === 0 && (
+                <tr>
+                  <td colSpan={3} className="py-5 text-center text-pearl/50">
+                    No topics match your search.
+                  </td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    )
+  }
+
+  return (
+    <div className="snap-center flex h-[calc(100svh-17rem)] min-h-[30rem] max-h-[56rem] flex-col rounded-[2rem] border border-pearl/25 bg-gradient-to-br from-ink/75 via-ink/60 to-ink/80 p-4 backdrop-blur-3xl shadow-[inset_0_1px_0_rgba(244,239,231,0.25)] text-pearl shadow-2xl shadow-ink/40 backdrop-blur-2xl sm:p-5">
+      <div className="flex shrink-0 flex-wrap items-center gap-4">
+        <div className="flex items-center gap-3">
+          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-maroon text-sm font-semibold">
+            V
+          </span>
+          <div className="leading-tight">
+            <p className="text-sm font-semibold tracking-[0.14em]">VEAURAA</p>
+            <p className="text-xs text-pearl/50">Agency comparison</p>
+          </div>
+        </div>
+        <label className={`ml-auto flex w-full items-center gap-3 rounded-full px-4 py-2.5 sm:w-72 ${GLASS}`}>
+          <Search size={15} aria-hidden className="text-pearl/50" />
+          <span className="sr-only">Search the comparison</span>
+          <input
+            type="search"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder="Search the comparison"
+            className="w-full bg-transparent text-sm text-pearl placeholder:text-pearl/40 focus:outline-none"
+          />
+        </label>
+        <button
+          type="button"
+          aria-label="Notifications"
+          className={`flex h-10 w-10 items-center justify-center rounded-full text-pearl/70 ${GLASS}`}
+        >
+          <Bell size={15} aria-hidden />
+        </button>
+      </div>
+
+      <div className="mt-4 grid min-h-0 flex-1 gap-5 lg:grid-cols-[4rem_1fr]">
+        <nav
+          aria-label="Dashboard sections"
+          className="relative z-10 lg:-ml-[46px] flex gap-2 overflow-x-auto rounded-full border border-pearl/15 bg-ink/80 p-2 shadow-2xl shadow-ink/40 backdrop-blur-xl lg:w-16 lg:flex-col lg:items-center lg:self-center lg:overflow-visible lg:py-3"
+        >
+          {NAV.map((item) => {
+            const Icon = item.icon
+            const on = item.id === sectionId
+            return (
+              <button
+                key={item.id}
+                type="button"
+                aria-label={item.label}
+                aria-current={on ? 'page' : undefined}
+                onClick={() => jumpTo(item.id)}
+                className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pearl focus-visible:ring-offset-2 focus-visible:ring-offset-ink ${
+                  on ? 'bg-pearl text-ink shadow-lg shadow-ink/40' : 'text-pearl/55 hover:bg-pearl/10 hover:text-pearl'
+                }`}
+              >
+                <Icon size={18} aria-hidden />
+              </button>
+            )
+          })}
+        </nav>
+
+        <div
+          ref={scrollRef}
+          onScroll={handleScroll}
+          className="min-h-0 min-w-0 snap-y snap-mandatory overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
+          <section className="h-full snap-start">
+            <div className={`flex h-full flex-col rounded-2xl p-6 ${GLASS}`}>
+              <PanelHeader title="Case results" text="Cost per lead and weekend footfall from the two case studies." />
+              <div className="flex flex-1 items-center justify-center">
+                <div className="grid w-full max-w-2xl grid-cols-2 gap-16">
+                  {CASE_RINGS.map((ring) => (
+                    <Ring key={ring.label} value={ring.value} centre={ring.centre} label={ring.label} caption={ring.caption} />
+                  ))}
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section className="h-full snap-start">
+            <div className="flex h-full flex-col">
+              <PanelHeader title="Team and approvals" text="Who handles your account, and the decisions that need the founder." />
+              <div className="grid min-h-0 flex-1 gap-4 lg:grid-cols-2">
+                <div className={`flex h-full flex-col rounded-2xl p-5 ${GLASS}`}>
+                  <p className="text-sm font-medium">Approvals</p>
+                  <ul className="mt-2 divide-y divide-pearl/10">
+                    {APPROVALS.map((item) => (
+                      <li key={item.title} className="flex items-start justify-between gap-3 py-4">
+                        <div>
+                          <p className="text-sm font-medium">{item.title}</p>
+                          <p className="mt-1 text-xs leading-relaxed text-pearl/55">{item.text}</p>
+                        </div>
+                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-maroon">
+                          <ArrowUpRight size={14} aria-hidden />
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                {topicTable(NAV.find((item) => item.id === 'team'))}
+              </div>
+            </div>
+          </section>
+
+          <section className="h-full snap-start">
+            <div className="flex h-full flex-col">
+              <PanelHeader title="Channel coverage" text="Which platforms each service names in our brief." />
+              <div className="min-h-0 flex-1">
+                <HeatMap />
+              </div>
+            </div>
+          </section>
+
+          <section className="h-full snap-start">
+            <div className="flex h-full flex-col">
+              <PanelHeader title="Revenue and return" text="Revenue attributed to ads and return on ad spend across the two case studies." />
+              <div className="grid min-h-0 flex-1 gap-4 lg:grid-cols-2">
+                <div className={`flex h-full flex-col justify-center space-y-8 rounded-2xl p-6 ${GLASS}`}>
+                  {CASE_METERS.map((meter) => (
+                    <Meter key={meter.label} label={meter.label} rows={meter.rows} />
+                  ))}
+                </div>
+                {topicTable(NAV.find((item) => item.id === 'commercial'))}
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+export default function About() {
+  return (
+    <section id="about" className="scroll-mt-28 border-t border-ink/10">
+      <div className="relative mx-auto max-w-7xl px-6 py-24 lg:px-10 lg:pb-24 lg:pt-10">
+        <Eyebrow>Who we are</Eyebrow>
+
+        <h2 className="mt-10 max-w-5xl text-5xl font-medium leading-[0.95] tracking-[-0.035em] text-ink sm:text-6xl lg:mt-4 lg:text-[7.5rem]">
+          We don't just <HighlightWord>post.</HighlightWord> We <HighlightWord>build</HighlightWord> presence people
+          can <HighlightWord>feel</HighlightWord>.
+        </h2>
+
+        <div className="mt-16 grid gap-12 lg:mt-16 lg:grid-cols-12 lg:gap-16">
+          <p className="max-w-md text-lg leading-relaxed text-ink/70 lg:col-span-4">
+            Veauraa Media is a social media and digital marketing agency, and a business growth partner. Strategy,
+            content and performance marketing, under one roof and one founder-led team.
+          </p>
+          <dl className="grid grid-cols-2 gap-x-8 gap-y-10 border-t border-ink/10 pt-10 sm:grid-cols-4 lg:col-span-8">
+            {STATS.map((stat, index) => (
+              <StatCard key={stat.value} value={stat.value} label={stat.label} index={index} />
+            ))}
+          </dl>
+        </div>
+      </div>
+
+      <div className="mx-auto max-w-7xl px-6 py-16 lg:px-10">
+        <Eyebrow>Why it's different</Eyebrow>
+        <h3 className="mt-5 mb-8 text-3xl font-medium tracking-tight text-ink sm:text-4xl">
+          Most agencies post. We grow businesses.
+        </h3>
+        <ComparisonDashboard />
+      </div>
+    </section>
+  )
+}
