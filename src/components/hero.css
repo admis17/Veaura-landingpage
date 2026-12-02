@@ -137,13 +137,13 @@
 }
 
 .vm-name-first {
-  font-size: 22cqw;
+  font-size: 18cqw;
   margin-left: -0.039em;
 }
 
 .vm-name-last {
   align-self: flex-end;
-  font-size: 19cqw;
+  font-size: 15.5cqw;
   margin-right: -0.05em;
 }
 

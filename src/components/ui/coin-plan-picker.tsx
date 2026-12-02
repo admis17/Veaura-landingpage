@@ -589,7 +589,7 @@ export function CoinPlanPicker({
           {plan.badge && (
             <span
               key={`${plan.id}-badge`}
-              className="cpp-pop absolute left-full top-1/2 ml-2.5 -translate-y-1/2 whitespace-nowrap rounded-full px-2.5 py-1 text-[11px] font-semibold"
+              className="cpp-pop mt-2 inline-block whitespace-nowrap rounded-full px-2.5 py-1 text-[11px] font-semibold sm:absolute sm:left-full sm:top-1/2 sm:ml-2.5 sm:mt-0 sm:-translate-y-1/2"
               style={{ background: `color-mix(in srgb, ${accent} 22%, transparent)`, color: `color-mix(in srgb, ${accent} 55%, currentColor)` }}
             >
               {plan.badge}
@@ -669,12 +669,12 @@ export function CoinPlanPicker({
             tabIndex={i === activeIndex ? 0 : -1}
             onClick={() => choose(i)}
             className={cn(
-              "relative z-10 flex h-10 items-center justify-center gap-2 rounded-full text-[13.5px] font-semibold outline-none transition-colors duration-300 focus-visible:ring-2 focus-visible:ring-ring",
+              "relative z-10 flex h-10 min-w-0 items-center justify-center gap-2 whitespace-nowrap rounded-full px-1 text-[11.5px] font-semibold outline-none transition-colors duration-300 focus-visible:ring-2 focus-visible:ring-ring sm:px-2 sm:text-[13.5px]",
               i === activeIndex ? "text-foreground" : "text-muted-foreground hover:text-foreground",
             )}
           >
             <span
-              className="h-2.5 w-2.5 rounded-full"
+              className="hidden h-2.5 w-2.5 shrink-0 rounded-full sm:block"
               style={{ background: `linear-gradient(135deg, #fff, ${metals[i].rim} 45%, ${metals[i].face})`, boxShadow: `0 0 8px ${metals[i].glow}` }}
             />
             {p.name}

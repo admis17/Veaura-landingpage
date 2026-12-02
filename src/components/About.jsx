@@ -82,6 +82,8 @@ const CASE_METERS = [
 ]
 
 const CHANNELS = ['Instagram', 'Facebook', 'LinkedIn', 'YouTube', 'Meta Ads', 'Google Ads']
+// Short labels for phones, where the full names do not fit across six columns
+const CHANNEL_SHORT = { Instagram: 'IG', Facebook: 'FB', LinkedIn: 'IN', YouTube: 'YT', 'Meta Ads': 'Meta', 'Google Ads': 'Google' }
 
 const SERVICE_COVERAGE = [
   { service: 'Social media management', channels: ['Instagram', 'Facebook', 'LinkedIn', 'YouTube'] },
@@ -130,7 +132,7 @@ const Ring = ({ value, centre, label, caption }) => {
 
   return (
     <div ref={ref} className="flex min-w-0 flex-col items-center text-center">
-      <div className="relative h-40 w-40">
+      <div className="relative h-28 w-28 sm:h-40 sm:w-40">
         <svg viewBox="0 0 88 88" className="h-full w-full -rotate-90" aria-hidden>
           <circle cx="44" cy="44" r={radius} fill="none" stroke="rgba(244,239,231,0.12)" strokeWidth="7" />
           <motion.circle
@@ -187,23 +189,24 @@ const HeatMap = () => {
   const [ref, inView] = useReveal()
 
   return (
-    <div ref={ref} className={`h-full min-h-0 overflow-hidden rounded-2xl p-5 ${GLASS}`}>
+    <div ref={ref} className={`min-h-full rounded-2xl p-4 sm:h-full sm:min-h-0 sm:overflow-hidden sm:p-5 ${GLASS}`}>
       <div className="overflow-x-auto">
-        <div className="min-w-[420px]">
-          <div className="grid grid-cols-[minmax(0,9rem)_repeat(6,minmax(0,1fr))] gap-1.5 text-[10px] uppercase tracking-[0.12em] text-pearl/45">
+        <div className="sm:min-w-[420px]">
+          <div className="grid grid-cols-[minmax(0,6rem)_repeat(6,minmax(0,1fr))] gap-1 text-[10px] uppercase tracking-[0.08em] text-pearl/45 sm:grid-cols-[minmax(0,9rem)_repeat(6,minmax(0,1fr))] sm:gap-1.5 sm:tracking-[0.12em]">
             <span />
             {CHANNELS.map((channel) => (
               <span key={channel} className="truncate text-center">
-                {channel}
+                <span className="sm:hidden">{CHANNEL_SHORT[channel]}</span>
+                <span className="hidden sm:inline">{channel}</span>
               </span>
             ))}
           </div>
           {SERVICE_COVERAGE.map((row, rowIndex) => (
             <div
               key={row.service}
-              className="mt-1.5 grid grid-cols-[minmax(0,9rem)_repeat(6,minmax(0,1fr))] items-center gap-1.5"
+              className="mt-1.5 grid grid-cols-[minmax(0,6rem)_repeat(6,minmax(0,1fr))] items-center gap-1 sm:grid-cols-[minmax(0,9rem)_repeat(6,minmax(0,1fr))] sm:gap-1.5"
             >
-              <span className="truncate pr-2 text-xs text-pearl/70">{row.service}</span>
+              <span className="pr-2 text-[11px] leading-tight text-pearl/85 sm:truncate sm:text-xs sm:text-pearl/70">{row.service}</span>
               {CHANNELS.map((channel, colIndex) => {
                 const covered = row.channels.includes(channel)
                 return (
@@ -259,7 +262,7 @@ const ComparisonDashboard = () => {
         `${row.topic} ${row.typical} ${row.veaura}`.toLowerCase().includes(needle),
     )
     return (
-      <div className={`flex h-full min-h-0 flex-col rounded-2xl p-5 ${GLASS}`}>
+      <div className={`flex h-full min-h-0 min-w-0 flex-col rounded-2xl p-5 ${GLASS}`}>
         <div className="flex shrink-0 items-center justify-between gap-4">
           <p className="text-sm font-medium">Comparison</p>
           <p className="text-xs text-pearl/50">
@@ -267,7 +270,21 @@ const ComparisonDashboard = () => {
           </p>
         </div>
         <div className="mt-4 min-h-0 flex-1 overflow-auto">
-          <table className="w-full min-w-[360px] border-collapse text-left text-sm">
+          {/* phones: each topic becomes a stacked card, so nothing needs to scroll sideways */}
+          <div className="space-y-4 sm:hidden">
+            {rows.map((row) => (
+              <div key={row.topic} className="border-t border-pearl/10 pt-4">
+                <p className="text-sm font-medium">{row.topic}</p>
+                <p className="mt-1 text-xs text-pearl/55">Typical: {row.typical}</p>
+                <span className="mt-2 inline-flex items-center gap-2 rounded-full bg-maroon px-3 py-1 text-xs font-medium">
+                  <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-pearl" />
+                  {row.veaura}
+                </span>
+              </div>
+            ))}
+            {rows.length === 0 && <p className="py-5 text-center text-sm text-pearl/50">No topics match your search.</p>}
+          </div>
+          <table className="hidden w-full border-collapse text-left text-sm sm:table">
             <thead>
               <tr className="text-xs uppercase tracking-[0.14em] text-pearl/45">
                 <th className="pb-2 font-medium">Topic</th>
@@ -337,7 +354,7 @@ const ComparisonDashboard = () => {
       <div className="mt-4 grid min-h-0 flex-1 gap-5 lg:grid-cols-[4rem_1fr]">
         <nav
           aria-label="Dashboard sections"
-          className="relative z-10 lg:-ml-[46px] flex gap-2 overflow-x-auto rounded-full border border-pearl/15 bg-ink/80 p-2 shadow-2xl shadow-ink/40 backdrop-blur-xl lg:w-16 lg:flex-col lg:items-center lg:self-center lg:overflow-visible lg:py-3"
+          className="relative z-10 mx-auto w-fit max-w-full lg:mx-0 lg:-ml-[46px] flex gap-2 overflow-x-auto rounded-full border border-pearl/15 bg-ink/80 p-2 shadow-2xl shadow-ink/40 backdrop-blur-xl lg:w-16 lg:flex-col lg:items-center lg:self-center lg:overflow-visible lg:py-3"
         >
           {NAV.map((item) => {
             const Icon = item.icon
@@ -364,11 +381,11 @@ const ComparisonDashboard = () => {
           onScroll={handleScroll}
           className="min-h-0 min-w-0 snap-y snap-mandatory overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
-          <section className="h-full snap-start">
-            <div className={`flex h-full flex-col rounded-2xl p-6 ${GLASS}`}>
+          <section className="h-full snap-start overflow-x-hidden overflow-y-auto overscroll-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            <div className={`flex min-h-full flex-col rounded-2xl p-6 ${GLASS}`}>
               <PanelHeader title="Case results" text="Cost per lead and weekend footfall from the two case studies." />
               <div className="flex flex-1 items-center justify-center">
-                <div className="grid w-full max-w-2xl grid-cols-2 gap-16">
+                <div className="grid w-full max-w-2xl grid-cols-2 gap-6 sm:gap-16">
                   {CASE_RINGS.map((ring) => (
                     <Ring key={ring.label} value={ring.value} centre={ring.centre} label={ring.label} caption={ring.caption} />
                   ))}
@@ -377,10 +394,10 @@ const ComparisonDashboard = () => {
             </div>
           </section>
 
-          <section className="h-full snap-start">
-            <div className="flex h-full flex-col">
+          <section className="h-full snap-start overflow-x-hidden overflow-y-auto overscroll-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            <div className="flex min-h-full flex-col lg:h-full">
               <PanelHeader title="Team and approvals" text="Who handles your account, and the decisions that need the founder." />
-              <div className="grid min-h-0 flex-1 gap-4 lg:grid-cols-2">
+              <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:min-h-0 lg:flex-1 lg:grid-cols-2">
                 <div className={`flex h-full flex-col rounded-2xl p-5 ${GLASS}`}>
                   <p className="text-sm font-medium">Approvals</p>
                   <ul className="mt-2 divide-y divide-pearl/10">
@@ -402,8 +419,8 @@ const ComparisonDashboard = () => {
             </div>
           </section>
 
-          <section className="h-full snap-start">
-            <div className="flex h-full flex-col">
+          <section className="h-full snap-start overflow-x-hidden overflow-y-auto overscroll-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            <div className="flex min-h-full flex-col lg:h-full">
               <PanelHeader title="Channel coverage" text="Which platforms each service names in our brief." />
               <div className="min-h-0 flex-1">
                 <HeatMap />
@@ -411,11 +428,11 @@ const ComparisonDashboard = () => {
             </div>
           </section>
 
-          <section className="h-full snap-start">
-            <div className="flex h-full flex-col">
+          <section className="h-full snap-start overflow-x-hidden overflow-y-auto overscroll-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            <div className="flex min-h-full flex-col lg:h-full">
               <PanelHeader title="Revenue and return" text="Revenue attributed to ads and return on ad spend across the two case studies." />
-              <div className="grid min-h-0 flex-1 gap-4 lg:grid-cols-2">
-                <div className={`flex h-full flex-col justify-center space-y-8 rounded-2xl p-6 ${GLASS}`}>
+              <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:min-h-0 lg:flex-1 lg:grid-cols-2">
+                <div className={`flex min-h-full min-w-0 flex-col justify-center space-y-8 rounded-2xl p-6 ${GLASS}`}>
                   {CASE_METERS.map((meter) => (
                     <Meter key={meter.label} label={meter.label} rows={meter.rows} />
                   ))}

@@ -707,9 +707,9 @@ export default function ContactWithGlobe({
               ))}
             </div>
 
-            <div className="relative h-48 overflow-hidden">
+            <div className="relative h-[min(12rem,40vw)] overflow-hidden">
               <GlobeWireframe
-                className="absolute left-1/2 top-0 h-96 w-96 -translate-x-1/2"
+                className="absolute left-1/2 top-0 h-[min(24rem,80vw)] w-[min(24rem,80vw)] -translate-x-1/2"
                 variant="wireframesolid"
                 autoRotate
                 autoRotateSpeed={0.45}

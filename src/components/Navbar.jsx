@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { ArrowRightIcon, ArrowUpRightIcon } from 'lucide-react'
+import { ArrowRightIcon, ArrowUpRightIcon, LayoutGrid, X } from 'lucide-react'
+import { AnimatePresence, motion } from 'motion/react'
 import './buttons.css'
 
 const LINKS = [
@@ -123,12 +124,13 @@ export default function Navbar() {
   }
 
   return (
+    <>
     <header className="pointer-events-none fixed inset-x-0 z-50" style={{ top: 14 }}>
       <div className="pointer-events-none flex justify-center px-4">
         <nav
           onMouseEnter={() => setHovered(true)}
           onMouseLeave={() => setHovered(false)}
-          className="pointer-events-auto relative z-10 flex items-center overflow-hidden rounded-full bg-ink
+          className="pointer-events-auto relative z-10 hidden items-center overflow-hidden rounded-full bg-ink nav:flex
                      shadow-lg shadow-black/25 transition-[padding,max-height] duration-300 ease-out"
           style={{
             padding: navHasContent ? '12px 20px' : '0px',
@@ -209,9 +211,89 @@ export default function Navbar() {
           label="See our work"
           icon={ArrowUpRightIcon}
           diagonal
-          onClick={(event) => handleLinkClick(event, '#services')}
+          onClick={(event) => handleLinkClick(event, '#results')}
         />
       </div>
     </header>
+      <AssistiveTouch onNavigate={(href) => scrollToTarget(document.querySelector(href))} />
+    </>
+  )
+}
+
+/* Phones: a floating round button, like iOS AssistiveTouch. Tapping it opens the section links and the two calls to action. */
+function AssistiveTouch({ onNavigate }) {
+  const [open, setOpen] = useState(false)
+
+  useEffect(() => {
+    if (!open) return
+    const onKey = (event) => {
+      if (event.key === 'Escape') setOpen(false)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [open])
+
+  const go = (href) => {
+    setOpen(false)
+    onNavigate(href)
+  }
+
+  const tile = 'flex items-center justify-center rounded-2xl bg-pearl/10 px-2 py-3 text-center text-xs font-medium text-pearl transition-colors active:bg-pearl/20'
+
+  return (
+    <>
+      {open && <div aria-hidden="true" className="fixed inset-0 z-40 nav:hidden" onClick={() => setOpen(false)} />}
+      <div className="fixed bottom-5 right-4 z-50 flex flex-col items-end gap-3 nav:hidden">
+        <AnimatePresence>
+        {open && (
+          <motion.div
+            key="assistive-menu"
+            id="assistive-menu"
+            initial={{ opacity: 0, scale: 0.92, y: 16 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.94, y: 12 }}
+            transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
+            className="w-72 origin-bottom-right rounded-[28px] border border-pearl/15 bg-ink/95 p-3 shadow-2xl shadow-black/40 backdrop-blur-xl"
+          >
+            <div className="grid grid-cols-3 gap-2">
+              {LINKS.map((link) => (
+                <button key={link.href} type="button" onClick={() => go(link.href)} className={tile}>
+                  {link.label}
+                </button>
+              ))}
+            </div>
+            <div className="mt-3 grid gap-2">
+              <button
+                type="button"
+                onClick={() => go('#contact')}
+                className="flex items-center justify-between rounded-full bg-maroon px-5 py-3 text-sm font-semibold text-pearl"
+              >
+                Start a project
+                <ArrowRightIcon size={16} aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={() => go('#results')}
+                className="flex items-center justify-between rounded-full bg-pearl px-5 py-3 text-sm font-semibold text-ink"
+              >
+                See our work
+                <ArrowUpRightIcon size={16} aria-hidden="true" />
+              </button>
+            </div>
+          </motion.div>
+        )}
+        </AnimatePresence>
+        <button
+          type="button"
+          onClick={() => setOpen((value) => !value)}
+          aria-expanded={open}
+          aria-controls="assistive-menu"
+          aria-label={open ? 'Close quick menu' : 'Open quick menu'}
+          className="flex size-14 items-center justify-center rounded-full bg-ink/85 text-pearl shadow-xl shadow-black/30 ring-1 ring-pearl/25 backdrop-blur-xl transition-transform active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-maroon"
+        >
+          {open ? <X size={22} aria-hidden="true" /> : <LayoutGrid size={22} aria-hidden="true" />}
+        </button>
+      </div>
+    </>
   )
 }
