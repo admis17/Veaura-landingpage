@@ -6,9 +6,10 @@ export default {
   theme: {
     extend: {
       colors: {
-        pearl: '#F4EFE7',
-        ink: '#1C1217',
-        maroon: '#5A0030',
+        pearl: '#F8F1E6',
+        ink: '#5A0E25',
+        maroon: '#5A0E25',
+        gold: '#C9A56D',
         // shadcn-style tokens used by the coin plan picker, mapped to the site palette
         background: 'rgb(var(--background) / <alpha-value>)',
         foreground: 'rgb(var(--foreground) / <alpha-value>)',
@@ -27,8 +28,8 @@ export default {
         },
       },
       fontFamily: {
-        sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        serif: ['Fraunces', 'ui-serif', 'Georgia', 'serif'],
+        sans: ['Argue', 'Georgia', 'serif'],
+        serif: ['Argue', 'Georgia', 'serif'],
       },
       screens: {
         nav: '760px',

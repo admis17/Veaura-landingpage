@@ -4,15 +4,15 @@
 
 /* Theme tokens for the shadcn-style components (light by default). */
 :root {
-  --background: 244 239 231;
-  --foreground: 28 18 23;
+  --background: 248 241 230;
+  --foreground: 90 14 37;
   --card: 251 248 243;
-  --card-foreground: 28 18 23;
+  --card-foreground: 90 14 37;
   --muted: 233 225 213;
   --muted-foreground: 107 95 99;
   --border: 226 216 204;
-  --ring: 90 0 48;
-  --chart-1: 90 0 48;
+  --ring: 90 14 37;
+  --chart-1: 90 14 37;
   --chart-2: 176 71 111;
   --chart-3: 201 150 58;
   --chart-4: 74 104 120;
@@ -30,14 +30,14 @@
 
 /* Ink frosted glass: scope this class around a section to switch its tokens to dark. */
 .theme-ink {
-  --background: 90 0 48;
-  --foreground: 244 239 231;
-  --card: 28 18 23;
-  --card-foreground: 244 239 231;
+  --background: 90 14 37;
+  --foreground: 248 241 230;
+  --card: 90 14 37;
+  --card-foreground: 248 241 230;
   --muted: 52 36 44;
   --muted-foreground: 205 192 196;
   --border: 255 255 255;
-  --ring: 244 239 231;
+  --ring: 248 241 230;
   --chart-1: 176 71 111;
   --chart-2: 226 177 60;
   --chart-3: 120 170 150;
@@ -63,10 +63,21 @@ html {
   }
 }
 
+/* Argue is a licensed font: put the file at public/fonts/Argue-Regular.woff2 (or .otf / .ttf) */
+@font-face {
+  font-family: 'Argue';
+  src: url('/fonts/Argue-Regular.woff2') format('woff2'),
+    url('/fonts/Argue-Regular.otf') format('opentype'),
+    url('/fonts/Argue-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 body {
   margin: 0;
-  background-color: #f4efe7;
-  font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  background-color: #f8f1e6;
+  font-family: 'Argue', Georgia, serif;
   -webkit-tap-highlight-color: transparent;
 }
 

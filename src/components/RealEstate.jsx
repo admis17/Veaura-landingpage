@@ -73,15 +73,15 @@ const GlowWords = ({ text }) => (
       <motion.span
         key={`${word}-${index}`}
         className="mr-[0.25em] inline-block"
-        initial={{ opacity: 0, y: 36, filter: 'blur(10px)', textShadow: '0 0 0px rgba(244,239,231,0)' }}
+        initial={{ opacity: 0, y: 36, filter: 'blur(10px)', textShadow: '0 0 0px rgba(248,241,230,0)' }}
         animate={{
           opacity: 1,
           y: 0,
           filter: 'blur(0px)',
           textShadow: [
-            '0 0 0px rgba(244,239,231,0)',
-            '0 0 36px rgba(244,239,231,0.8)',
-            '0 0 0px rgba(244,239,231,0)',
+            '0 0 0px rgba(248,241,230,0)',
+            '0 0 36px rgba(248,241,230,0.8)',
+            '0 0 0px rgba(248,241,230,0)',
           ],
         }}
         transition={{ duration: 1.2, ease: EASE, delay: index * 0.07 }}
@@ -190,13 +190,13 @@ export default function RealEstate() {
                 <div
                   ref={fillRef}
                   aria-hidden
-                  className="absolute left-0 right-0 top-[9px] h-px origin-left bg-pearl shadow-[0_0_12px_2px_rgba(244,239,231,0.45)]"
+                  className="absolute left-0 right-0 top-[9px] h-px origin-left bg-pearl shadow-[0_0_12px_2px_rgba(248,241,230,0.45)]"
                   style={{ transform: 'scaleX(0)' }}
                 />
                 <span
                   ref={headRef}
                   aria-hidden
-                  className="absolute top-[9px] hidden h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-pearl shadow-[0_0_18px_4px_rgba(244,239,231,0.5)] lg:block"
+                  className="absolute top-[9px] hidden h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-pearl shadow-[0_0_18px_4px_rgba(248,241,230,0.5)] lg:block"
                   style={{ left: '0%' }}
                 />
 
@@ -211,7 +211,7 @@ export default function RealEstate() {
                       <span
                         data-node
                         data-lit="false"
-                        className="absolute left-0 top-0 flex h-[19px] w-[19px] items-center justify-center rounded-full border border-pearl/35 bg-ink transition-all duration-500 data-[lit=true]:border-pearl data-[lit=true]:bg-pearl data-[lit=true]:shadow-[0_0_16px_rgba(244,239,231,0.7)]"
+                        className="absolute left-0 top-0 flex h-[19px] w-[19px] items-center justify-center rounded-full border border-pearl/35 bg-ink transition-all duration-500 data-[lit=true]:border-pearl data-[lit=true]:bg-pearl data-[lit=true]:shadow-[0_0_16px_rgba(248,241,230,0.7)]"
                       />
                       <motion.div
                         initial={{ opacity: 0, y: 24 }}

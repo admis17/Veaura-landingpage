@@ -22,7 +22,7 @@ function EdgeButton({ innerRef, href, label, icon: Icon, diagonal, onClick }) {
       href={href}
       onClick={onClick}
       className={`vm-cta ${diagonal ? 'vm-cta-diagonal' : ''}`}
-      style={{ height: 52 }}
+      style={{ height: 52, backgroundColor: '#F8F1E6' }}
     >
       <span className="vm-cta-label">{label}</span>
       <span aria-hidden="true" className="vm-cta-mark">
@@ -130,8 +130,8 @@ export default function Navbar() {
         <nav
           onMouseEnter={() => setHovered(true)}
           onMouseLeave={() => setHovered(false)}
-          className="pointer-events-auto relative z-10 hidden items-center overflow-hidden rounded-full bg-ink nav:flex
-                     shadow-lg shadow-black/25 transition-[padding,max-height] duration-300 ease-out"
+          className="pointer-events-auto relative z-10 hidden items-center overflow-hidden rounded-full border border-pearl/25 bg-gradient-to-br from-ink/90 via-ink/85 to-ink/95 shadow-[inset_0_1px_0_rgba(248,241,230,0.3)] shadow-2xl shadow-ink/30 backdrop-blur-2xl nav:flex
+                     transition-[padding,max-height] duration-300 ease-out"
           style={{
             padding: navHasContent ? '12px 20px' : '0px',
             maxHeight: navHasContent ? 52 : 0,
@@ -149,7 +149,7 @@ export default function Navbar() {
                   key={link.href}
                   href={link.href}
                   onClick={(event) => handleLinkClick(event, link.href)}
-                  className="group relative rounded py-1 text-sm text-pearl/75
+                  className="group relative rounded py-1 text-sm font-medium text-pearl/95
                              transition-colors hover:text-pearl
                              focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-maroon
                              focus-visible:ring-offset-2 focus-visible:ring-offset-ink"

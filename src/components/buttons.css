@@ -1,7 +1,7 @@
 :root {
-  --btn-page: #f4efe7;
-  --btn-ink: #1c1217;
-  --btn-accent: #5a0030;
+  --btn-page: #f8f1e6;
+  --btn-ink: #5a0e25;
+  --btn-accent: #5a0e25;
 }
 
 /* The ink button: outlined pill with an accent disc that floods the pill on hover/focus */
@@ -15,7 +15,7 @@
   height: 44px;
   padding-inline: 20px 5px;
   overflow: hidden;
-  border: 1px solid rgb(28 18 23 / 0.4);
+  border: 1px solid rgb(90 14 37 / 0.4);
   border-radius: 999px;
   color: var(--btn-ink);
   font-size: 12.5px;

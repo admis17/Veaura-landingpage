@@ -636,6 +636,26 @@ export default function ContactWithGlobe({
   description = "We are always looking for ways to improve our products and services. Contact us and let us know how we can help you.",
   className,
 }: ContactWithGlobeProps) {
+  const [sendState, setSendState] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [sendError, setSendError] = useState("");
+
+  const submitLead = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    setSendState("sending");
+    setSendError("");
+    try {
+      const response = await fetch("/api/contact", { method: "POST", body: new FormData(form) });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.error || "Something went wrong. Please try again.");
+      setSendState("sent");
+      form.reset();
+    } catch (error) {
+      setSendError(error instanceof Error ? error.message : "Something went wrong. Please try again.");
+      setSendState("error");
+    }
+  };
+
   return (
     <section className={cn("relative w-full bg-zinc-50 dark:bg-zinc-950 overflow-hidden py-20", className)}>
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
@@ -720,7 +740,7 @@ export default function ContactWithGlobe({
           </motion.div>
 
           <motion.form
-            onSubmit={(event: React.FormEvent) => event.preventDefault()}
+            onSubmit={submitLead}
             noValidate={false}
             initial={{ opacity: 0, y: 28 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -744,6 +764,7 @@ export default function ContactWithGlobe({
                 </label>
                 <input
                   type="text"
+                  name="name"
                   required
                   placeholder="Your name"
                   className="w-full bg-zinc-50 dark:bg-zinc-800/60 border border-zinc-200 dark:border-zinc-700 rounded-xl px-4 py-2.5 text-sm text-zinc-800 dark:text-zinc-200 placeholder:text-zinc-400 dark:placeholder:text-zinc-600 outline-none focus:border-rose-400 dark:focus:border-rose-500/50 focus:ring-2 focus:ring-rose-500/10 transition-all duration-200"
@@ -755,6 +776,7 @@ export default function ContactWithGlobe({
                 </label>
                 <input
                   type="text"
+                  name="company"
                   required
                   placeholder="Your company"
                   className="w-full bg-zinc-50 dark:bg-zinc-800/60 border border-zinc-200 dark:border-zinc-700 rounded-xl px-4 py-2.5 text-sm text-zinc-800 dark:text-zinc-200 placeholder:text-zinc-400 dark:placeholder:text-zinc-600 outline-none focus:border-rose-400 dark:focus:border-rose-500/50 focus:ring-2 focus:ring-rose-500/10 transition-all duration-200"
@@ -768,6 +790,7 @@ export default function ContactWithGlobe({
               </label>
               <input
                 type="email"
+                name="email"
                 required
                 placeholder="you@example.com"
                 className="w-full bg-zinc-50 dark:bg-zinc-800/60 border border-zinc-200 dark:border-zinc-700 rounded-xl px-4 py-2.5 text-sm text-zinc-800 dark:text-zinc-200 placeholder:text-zinc-400 dark:placeholder:text-zinc-600 outline-none focus:border-rose-400 dark:focus:border-rose-500/50 focus:ring-2 focus:ring-rose-500/10 transition-all duration-200"
@@ -779,16 +802,28 @@ export default function ContactWithGlobe({
                 Message
               </label>
               <textarea
+                name="message"
                 placeholder="Type your message here"
                 rows={3}
                 className="w-full bg-zinc-50 dark:bg-zinc-800/60 border border-zinc-200 dark:border-zinc-700 rounded-xl px-4 py-3 text-sm text-zinc-800 dark:text-zinc-200 placeholder:text-zinc-400 dark:placeholder:text-zinc-600 outline-none focus:border-rose-400 dark:focus:border-rose-500/50 focus:ring-2 focus:ring-rose-500/10 resize-none transition-all duration-200"
               />
             </div>
 
-            <Button type="submit" className="w-fit h-11 px-8 rounded-xl font-semibold text-sm bg-zinc-900 hover:bg-zinc-800 dark:bg-white dark:hover:bg-zinc-100 text-white dark:text-zinc-900 group">
-              Submit
+            {/* Honeypot: hidden from people, filled in only by bots. */}
+            <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
+
+            <Button
+              type="submit"
+              disabled={sendState === "sending"}
+              className="w-fit h-11 px-8 rounded-xl font-semibold text-sm bg-zinc-900 hover:bg-zinc-800 dark:bg-white dark:hover:bg-zinc-100 text-white dark:text-zinc-900 group disabled:opacity-60"
+            >
+              {sendState === "sending" ? "Sending…" : "Submit"}
               <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
             </Button>
+            <p role="status" aria-live="polite" className="text-sm text-zinc-500 dark:text-zinc-400">
+              {sendState === "sent" && "Thanks. We'll be in touch within one working day."}
+              {sendState === "error" && <span className="text-rose-500">{sendError}</span>}
+            </p>
           </motion.form>
         </div>
       </div>

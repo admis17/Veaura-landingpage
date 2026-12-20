@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Murmr — Speak. It writes.</title>
+    <meta name="description" content="Murmr turns your voice into clean, formatted text in any app. Hold a key, speak, release." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+          "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/",
+          "motion": "https://esm.sh/motion@11"
+        }
+      }
+    </script>
+    <!-- GSAP + ScrollTrigger (classic builds, global `gsap`) -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <canvas id="scene" aria-hidden="true"></canvas>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="progress" aria-hidden="true"><span id="bar"></span></div>
+
+    <header class="nav" id="nav">
+      <a href="#top" class="logo" data-magnetic>Murmr</a>
+      <nav aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#how">How it works</a>
+        <a href="#pricing">Pricing</a>
+      </nav>
+      <a href="#download" class="btn btn-small" data-magnetic>Download free</a>
+    </header>
+
+    <main id="main">
+      <!-- 1. Hero -->
+      <section class="screen hero" id="top" data-scene="0">
+        <div class="wrap">
+          <p class="eyebrow" data-intro>Voice typing for Mac, Windows and iPhone</p>
+          <h1 class="display" aria-label="Speak. It writes.">
+            <span class="line"><span class="w">Speak.</span></span>
+            <span class="line"><span class="w">It</span> <span class="w">writes.</span></span>
+          </h1>
+          <p class="lede" data-intro>Hold one key, say what you mean, let go. Murmr types clean, punctuated text into whatever app you are using — email, code, notes or chat.</p>
+          <div class="actions" data-intro>
+            <a href="#download" class="btn" data-magnetic>Download free</a>
+            <a href="#how" class="btn btn-ghost" data-magnetic>See how it works</a>
+          </div>
+          <p class="fineprint" data-intro>Free for 2,000 words a week. No account needed to start.</p>
+        </div>
+        <div class="scroll-cue" aria-hidden="true"><span></span>Scroll</div>
+      </section>
+
+      <!-- 2. Speed: counters pinned and scrubbed by scroll -->
+      <section class="screen split" data-scene="1" id="speed">
+        <div class="wrap">
+          <div class="copy">
+            <h2 class="reveal-words">Talking is three times faster than typing.</h2>
+            <p class="lede" data-reveal>Most people type around 40 words a minute and speak around 130. Murmr closes that gap without asking you to change how you think.</p>
+          </div>
+          <dl class="stats">
+            <div data-reveal><dt><span data-count="130">130</span></dt><dd>words per minute, speaking</dd><i class="bar-track"><b data-fill="1"></b></i></div>
+            <div data-reveal><dt><span data-count="40">40</span></dt><dd>words per minute, typing</dd><i class="bar-track"><b data-fill="0.31"></b></i></div>
+            <div data-reveal><dt>&lt; <span data-count="0.4" data-dec="1">0.4</span>s</dt><dd>from release to text on screen</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- 3. Features -->
+      <section class="screen" id="features" data-scene="2">
+        <div class="wrap">
+          <h2 class="reveal-words">Works where you already work.</h2>
+          <div class="cards">
+            <article class="card" data-card data-tilt>
+              <span class="chip">01</span>
+              <h3>Any app</h3>
+              <p>Murmr sits in the background and types into the cursor you already have. No plugins to install, no switching windows.</p>
+            </article>
+            <article class="card" data-card data-tilt>
+              <span class="chip">02</span>
+              <h3>Punctuation that makes sense</h3>
+              <p>Say “new paragraph” or “open quote” and it lands where you meant. Commas and question marks come from how you talk.</p>
+            </article>
+            <article class="card" data-card data-tilt>
+              <span class="chip">03</span>
+              <h3>Your words, your names</h3>
+              <p>Add product names, colleagues and jargon once. Murmr learns them and stops guessing at spellings.</p>
+            </article>
+            <article class="card" data-card data-tilt>
+              <span class="chip">04</span>
+              <h3>Private by default</h3>
+              <p>Audio is processed on your device when you choose. Nothing is stored unless you turn history on.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. How it works: pinned, progress line drawn by scroll -->
+      <section class="screen" id="how" data-scene="3">
+        <div class="wrap">
+          <h2 class="reveal-words">Hold. Speak. Release.</h2>
+          <div class="rail" aria-hidden="true"><b id="rail-fill"></b></div>
+          <ol class="steps">
+            <li data-step><span class="num">01</span><h3>Hold the key</h3><p>Press and hold Fn, or any key you choose, anywhere on your computer.</p></li>
+            <li data-step><span class="num">02</span><h3>Say it naturally</h3><p>Speak in full sentences. Pause when you like. Murmr follows your rhythm.</p></li>
+            <li data-step><span class="num">03</span><h3>Let go</h3><p>Clean text appears at your cursor, formatted and ready to send.</p></li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- 5. Pricing -->
+      <section class="screen" id="pricing" data-scene="4">
+        <div class="wrap">
+          <h2 class="reveal-words">Start free. Upgrade when you talk all day.</h2>
+          <div class="plans">
+            <article class="plan" data-card>
+              <h3>Free</h3>
+              <p class="price">$0<span>/ month</span></p>
+              <ul><li>2,000 words a week</li><li>All apps and languages</li><li>Personal dictionary</li></ul>
+              <a href="#download" class="btn btn-ghost" data-magnetic>Get started</a>
+            </article>
+            <article class="plan plan-pro" data-card>
+              <span class="badge">Most chosen</span>
+              <h3>Pro</h3>
+              <p class="price">$8<span>/ month</span></p>
+              <ul><li>Unlimited words</li><li>Offline mode on all devices</li><li>Command mode for editing by voice</li></ul>
+              <a href="#download" class="btn" data-magnetic>Start 14-day trial</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Download -->
+      <section class="screen closing" id="download">
+        <div class="wrap">
+          <h2 class="reveal-words">Your next message is already in your head.</h2>
+          <p class="lede" data-reveal>Download Murmr and say it out loud.</p>
+          <div class="actions" data-reveal>
+            <a href="#top" class="btn" data-magnetic>Download for Mac</a>
+            <a href="#top" class="btn btn-ghost" data-magnetic>Download for Windows</a>
+          </div>
+        </div>
+        <footer class="foot">
+          <span>© Murmr. Placeholder brand for demonstration.</span>
+          <nav aria-label="Footer"><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#top">Top</a></nav>
+        </footer>
+      </section>
+    </main>
+
+    <script type="module" src="main.js"></script>
+  </body>
+</html>

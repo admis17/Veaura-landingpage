@@ -1,0 +1,18 @@
+name = "veaura-media"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-01-01"
+
+# The D1 database that stores the contact-form leads. Create it with:
+#   npx wrangler d1 create veaura-crm
+# then paste the database_id it prints in place of REPLACE_WITH_D1_ID.
+[[d1_databases]]
+binding = "DB"
+database_name = "veaura-crm"
+database_id = "1d8dd035-987a-4840-87bc-36083abb9026"
+
+# The R2 bucket for gallery photos and videos. Enable R2 in the dashboard first, then:
+#   npx wrangler r2 bucket create veaura-media
+# and remove the leading "#" from the three lines below.
+# [[r2_buckets]]
+# binding = "MEDIA"
+# bucket_name = "veaura-media"

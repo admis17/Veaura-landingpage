@@ -112,7 +112,7 @@ const DEFAULT_PLANS: CoinPlan[] = [
   },
 ];
 
-const FONT = '"Samsung Sharp Sans", "SamsungSharpSans", "Outfit", "Lexend", ui-sans-serif, system-ui, sans-serif';
+const FONT = '"Argue", Georgia, serif';
 
 const STYLES = `
 .cpp-rise { animation: cpp-rise .5s cubic-bezier(.2, .8, .2, 1) both; }

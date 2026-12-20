@@ -1,5 +1,5 @@
 import Navbar from './components/Navbar'
-import Hero from './components/Hero'
+import Hero from './components/HeroSection'
 import About from './components/About'
 import Services from './components/Services'
 import RealEstate from './components/RealEstate'

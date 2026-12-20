@@ -163,7 +163,7 @@ const modeFor = (target: EventTarget | null): CursorMode => {
   return 'dot'
 }
 
-const InkCursor = () => {
+export const InkCursor = () => {
   const [mode, setMode] = useState<CursorMode>('dot')
   const rootRef = useRef<HTMLDivElement>(null)
   const modeRef = useRef<CursorMode>('dot')
@@ -239,7 +239,7 @@ const InkCursor = () => {
 
 type InkSplashProps = { onOpen: () => void }
 
-const InkSplash = ({ onOpen }: InkSplashProps) => {
+export const InkSplash = ({ onOpen }: InkSplashProps) => {
   const [tracing, setTracing] = useState(false)
   const [done, setDone] = useState(false)
   const openedRef = useRef(false)

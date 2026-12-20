@@ -5,7 +5,7 @@ const STEPS = [
   {
     title: 'Discover & audit',
     text: 'We study your project, competitors and current presence. Honest insight, no assumptions.',
-    from: '#5A0030',
+    from: '#5A0E25',
     to: '#B0476F',
   },
   {
@@ -23,8 +23,8 @@ const STEPS = [
   {
     title: 'Track & optimise',
     text: 'Weekly updates and monthly strategy reviews. We double down on what the numbers say.',
-    from: '#1C1217',
-    to: '#5A0030',
+    from: '#5A0E25',
+    to: '#5A0E25',
   },
 ]
 
@@ -38,7 +38,7 @@ const RECEIVE = [
 // Placeholder portrait until real images are added. Replace `image` with a photo or icon URL.
 const placeholder = (from, to, label) =>
   `data:image/svg+xml;utf8,${encodeURIComponent(
-    `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${from}"/><stop offset="1" stop-color="${to}"/></linearGradient></defs><rect width="400" height="400" fill="url(#g)"/><text x="50%" y="50%" fill="#F4EFE7" font-family="sans-serif" font-size="150" font-weight="700" text-anchor="middle" dominant-baseline="middle">${label}</text></svg>`
+    `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${from}"/><stop offset="1" stop-color="${to}"/></linearGradient></defs><rect width="400" height="400" fill="url(#g)"/><text x="50%" y="50%" fill="#F8F1E6" font-family="sans-serif" font-size="150" font-weight="700" text-anchor="middle" dominant-baseline="middle">${label}</text></svg>`
   )}`
 
 const STEP_ITEMS = STEPS.map((step, index) => ({
