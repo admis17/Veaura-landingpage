@@ -1,28 +1,28 @@
 import { TeamLanyardRail } from './ui/team-lanyard-rail'
 
-// Steps from the Veauraa Media portfolio PDF (page 8, "How we work").
+// Approach from the Veauraa Media brief: Audit > Strategy > Build > Launch > Optimise > Grow.
 const STEPS = [
   {
-    title: 'Discover & audit',
-    text: 'We study your project, competitors and current presence. Honest insight, no assumptions.',
+    title: 'Audit & strategy',
+    text: 'We audit your project, competitors and current presence, then set the strategy from a clear business objective.',
     from: '#5A0E25',
     to: '#B0476F',
   },
   {
-    title: 'Strategy & roadmap',
-    text: 'A custom 90-day plan: platforms, content themes, ad allocation and measurable KPIs.',
+    title: 'Build & launch',
+    text: 'We build the brand, creatives, website and campaigns, then launch with enquiry tracking in place.',
     from: '#3A2A33',
     to: '#8C6A7A',
   },
   {
-    title: 'Execute',
-    text: 'We create, schedule, run and manage everything. You stay focused on selling.',
+    title: 'Optimise',
+    text: 'We read the numbers every week, adjust what is not working and double down on what is.',
     from: '#7A5A2E',
     to: '#E2B13C',
   },
   {
-    title: 'Track & optimise',
-    text: 'Weekly updates and monthly strategy reviews. We double down on what the numbers say.',
+    title: 'Grow',
+    text: 'Measurable growth and long-term partnership, reviewed monthly with the founder.',
     from: '#5A0E25',
     to: '#5A0E25',
   },

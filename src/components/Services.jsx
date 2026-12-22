@@ -3,14 +3,14 @@ import { motion, useMotionValueEvent, useScroll } from 'motion/react'
 import TiltCascadeCarousel from './ui/tilt-cascade-carousel'
 
 const SERVICES = [
-  'Social Media Management & Content Strategy',
-  'Photography, Videography & Drone Production',
-  'Performance Marketing (Meta & Google Ads)',
-  'Brand Strategy & Positioning',
-  'WhatsApp Automation & CRM Setup',
-  'Founder & CEO Personal Branding',
-  'Website & Landing Page Design',
-  'Business & Marketing Consulting',
+  'Real Estate Branding & Strategy',
+  'Photography, Videography & Creative Production',
+  'Social Media Management & Content Marketing',
+  'Performance Marketing & Lead Generation',
+  'Website, Landing Pages & Digital Solutions',
+  'CRM, WhatsApp Automation & Sales Enablement',
+  'Influencer Marketing, PR & Reputation Management',
+  'Business Growth & Marketing Consulting',
 ]
 
 const ITEMS = SERVICES.map((title) => ({ title }))

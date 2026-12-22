@@ -1,48 +1,63 @@
 import { CoinPlanPicker } from './ui/coin-plan-picker'
 
-// Packages from the Veauraa Media portfolio PDF (page 11). Prices are indicative starting points.
+// Packages from the Veauraa Media brief: monthly real estate service packages (INR).
 const PLANS = [
+  {
+    id: 'brand-presence',
+    name: 'Brand Presence',
+    price: 30000,
+    metal: 'bronze',
+    description: 'Starting from ₹30,000 per month. Entry level: building a professional digital identity.',
+    features: [
+      'Instagram and Facebook management',
+      '8 creatives, 4 reels and 12 stories a month',
+      'Content calendar, captions and scheduling',
+      'Profile optimisation and monthly report',
+      'One monthly review meeting',
+    ],
+  },
   {
     id: 'growth',
     name: 'Growth',
-    price: 45000,
-    metal: 'bronze',
-    description: 'Starting from ₹45,000 per month.',
+    price: 50000,
+    metal: 'silver',
+    badge: 'Core package',
+    description: 'Starting from ₹50,000 per month. Building visibility and creating opportunities.',
     features: [
-      'Social media management',
-      '2 shoot days per month',
-      '8 edited reels',
-      'Ad management (up to ₹10K spend)',
-      'Weekly reporting',
+      'Instagram, Facebook and LinkedIn management',
+      '10 creatives, 8 reels and 20 stories a month',
+      'Meta Ads campaigns with audience targeting',
+      'Competitor and market monitoring',
+      'Two strategy meetings a month',
     ],
   },
   {
     id: 'authority',
     name: 'Authority',
     price: 85000,
-    metal: 'silver',
-    badge: 'Recommended for developers',
-    description: 'Starting from ₹85,000 per month.',
+    metal: 'gold',
+    badge: 'Advanced marketing',
+    description: 'Starting from ₹85,000 per month. Strengthening brand authority and market position.',
     features: [
-      'Everything in Growth',
-      'YouTube management',
-      'Influencer outreach',
-      'LinkedIn and newsletter',
-      'Monthly strategy meeting',
+      'Everything in Growth, with 12 creatives and 10 reels',
+      'One planned half-day professional shoot',
+      'Meta and Google Ads management',
+      'One project landing page',
+      'Monthly competitor analysis and reporting',
     ],
   },
   {
-    id: 'premium',
+    id: 'premium-partner',
     name: 'Premium Partner',
     price: 150000,
-    metal: 'gold',
-    description: 'Starting from ₹1,50,000 per month.',
+    metal: { rim: '#e8dcc8', face: '#2b1a20', emblem: '#f8f1e6', glow: '#c9a56d' },
+    description: 'Starting from ₹1,50,000 per month. A complete outsourced growth partnership.',
     features: [
-      'Full creative partnership',
-      'Production and PR',
-      'Event coverage',
-      'Dedicated founder access',
-      'Custom deliverables',
+      'Everything in Authority, with 16 creatives and 12 reels',
+      'Two planned half-day professional shoots',
+      'Meta, Google and YouTube Ads management',
+      'CRM pipeline and WhatsApp enquiry workflow',
+      'Weekly review meetings and a dedicated coordinator',
     ],
   },
 ]
@@ -63,7 +78,7 @@ export default function Pricing() {
             layout="horizontal"
             currency="₹"
             eyebrow="Partnership packages"
-            footnote="Prices are indicative. Every package is customised to your project. Ad spend is billed separately."
+            footnote="Prices are per month and indicative. Professional shoots, landing pages and CRM setup are quoted separately. Ad spend is billed separately."
             showBilling={false}
           />
         </div>

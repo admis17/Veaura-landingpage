@@ -38,8 +38,7 @@ export default function Navbar() {
   const [hovered, setHovered] = useState(false)
   const [activeSection, setActiveSection] = useState(null)
   const [mergeProgress, setMergeProgress] = useState(0)
-  const [travel, setTravel] = useState({ left: 0, right: 0 })
-  const leftBtnRef = useRef(null)
+  const [travel, setTravel] = useState({ right: 0 })
   const rightBtnRef = useRef(null)
 
   useEffect(() => {
@@ -75,21 +74,18 @@ export default function Navbar() {
   // its docked position to that centre; re-measured whenever a button's own size changes
   useLayoutEffect(() => {
     const measure = () => {
-      const leftBtn = leftBtnRef.current
       const rightBtn = rightBtnRef.current
-      if (!leftBtn || !rightBtn) return
+      if (!rightBtn) return
 
       const vw = document.documentElement.clientWidth
       const centre = vw / 2
-      const leftCentre = EDGE_INSET + leftBtn.offsetWidth / 2
       const rightCentre = vw - EDGE_INSET - rightBtn.offsetWidth / 2
 
-      setTravel({ left: centre - leftCentre, right: centre - rightCentre })
+      setTravel({ right: centre - rightCentre })
     }
 
     measure()
     const observer = new ResizeObserver(measure)
-    observer.observe(leftBtnRef.current)
     observer.observe(rightBtnRef.current)
     window.addEventListener('resize', measure, { passive: true })
     return () => {
@@ -188,18 +184,15 @@ export default function Navbar() {
         </nav>
       </div>
 
-      <div
-        className="pointer-events-auto absolute top-0 z-0 hidden nav:block"
-        style={{ left: EDGE_INSET, ...buttonStyle(travel.left) }}
+      {/* Wordmark: a stand-in until the real logo file is added (same spot as the old top-left button) */}
+      <a
+        href="#top"
+        aria-label="Veauraa Media home"
+        className="pointer-events-auto absolute top-0 z-0 hidden items-center nav:flex"
+        style={{ left: EDGE_INSET, height: 52, padding: '0 1.6rem', borderRadius: 999, backgroundColor: '#F8F1E6', color: '#5A0E25', fontFamily: "'Cormorant Garamond', Georgia, serif", fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', fontSize: 16, textDecoration: 'none' }}
       >
-        <EdgeButton
-          innerRef={leftBtnRef}
-          href="#contact"
-          label="Start a project"
-          icon={ArrowRightIcon}
-          onClick={(event) => handleLinkClick(event, '#contact')}
-        />
-      </div>
+        Veauraa Media
+      </a>
 
       <div
         className="pointer-events-auto absolute top-0 z-0 hidden nav:block"

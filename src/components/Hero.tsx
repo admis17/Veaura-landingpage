@@ -2,7 +2,9 @@ import { createContext, Fragment, useCallback, useContext, useEffect, useId, use
 import type { PointerEvent as ReactPointerEvent, SVGProps } from 'react'
 import { animate, domAnimation, LazyMotion, m, useMotionTemplate, useMotionValue, useReducedMotion, useSpring, useTransform } from 'motion/react'
 import type { MotionStyle, Transition } from 'motion/react'
+import { ArrowRight } from 'lucide-react'
 import founderPhoto from '../assets/founder.webp'
+import '../components/buttons.css'
 import './hero.css'
 
 const cn = (...classes: Array<string | false | null | undefined>) => classes.filter(Boolean).join(' ')
@@ -11,21 +13,11 @@ const EASE = [0.16, 1, 0.3, 1] as const
 const SWEEP_EASE = [0.76, 0, 0.24, 1] as const
 const FLOOD = { fromRadius: 70, toRadius: 760 }
 
-const NAME = { first: 'VEAURAA', last: 'MEDIA' }
+const NAME = { first: 'CREATING AN AURA', last: 'AROUND BRANDS' }
+const SPLASH_NAME = { first: 'VEAURAA', last: 'MEDIA' }
 
 const INTRO = {
-  roles: ['Social media', 'Digital marketing', 'Business growth'],
-  headline: ['We create aura', 'around brands.'],
-}
-
-const FOUNDER = {
-  name: 'Gudiya Chauhan',
-  title: 'Creator. Realtor. Founder.',
-  stats: [
-    { value: '1M+', label: 'YouTube' },
-    { value: '200K', label: 'Instagram' },
-    { value: '8 yrs', label: 'Creating' },
-  ],
+  roles: ['360° Digital Marketing, Creative & Business Growth Agency.'],
 }
 
 const MOTION = {
@@ -142,7 +134,7 @@ const MaskedWord = ({ text, delay, from, reverse = false }: MaskedWordProps) => 
               animate={started ? { transform: 'translateY(0%)' } : undefined}
               transition={reveal(reduceMotion, delay + order * MOTION.letterStagger, 1.05)}
             >
-              {letter}
+              {letter === ' ' ? '\u00A0' : letter}
             </m.span>
           </span>
         )
@@ -163,7 +155,7 @@ const modeFor = (target: EventTarget | null): CursorMode => {
   return 'dot'
 }
 
-export const InkCursor = () => {
+const InkCursor = () => {
   const [mode, setMode] = useState<CursorMode>('dot')
   const rootRef = useRef<HTMLDivElement>(null)
   const modeRef = useRef<CursorMode>('dot')
@@ -239,7 +231,7 @@ export const InkCursor = () => {
 
 type InkSplashProps = { onOpen: () => void }
 
-export const InkSplash = ({ onOpen }: InkSplashProps) => {
+const InkSplash = ({ onOpen }: InkSplashProps) => {
   const [tracing, setTracing] = useState(false)
   const [done, setDone] = useState(false)
   const openedRef = useRef(false)
@@ -293,12 +285,12 @@ export const InkSplash = ({ onOpen }: InkSplashProps) => {
   return (
     <m.div
       aria-hidden
-      className="vm-splash bg-vm-ink fixed top-0 left-0 z-50 flex h-svh w-full flex-col"
-      style={{ maskImage, WebkitMaskImage: maskImage }}
+      className="vm-splash fixed top-0 left-0 z-50 flex h-svh w-full flex-col"
+      style={{ maskImage, WebkitMaskImage: maskImage, backgroundColor: '#3d0b1e' }}
       onPointerDown={open}
     >
       <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-        <svg viewBox="0 23 1200 460" className="vm-splash-name font-vm-display font-black">
+        <svg viewBox="0 23 1200 460" className="vm-splash-name" style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontWeight: 600 }}>
           <defs>
             <clipPath id={wipeId}>
               <m.rect
@@ -326,19 +318,19 @@ export const InkSplash = ({ onOpen }: InkSplashProps) => {
 
           <g clipPath={`url(#${wipeId})`} filter="url(#vm-ink-outline)" textAnchor="middle">
             <text x={600} y={255} fontSize={215} letterSpacing="0.01em" fill="var(--color-vm-accent)">
-              {NAME.first}
+              {SPLASH_NAME.first}
             </text>
-            <text x={600} y={424} fontSize={200} letterSpacing="0.01em" fill="var(--color-vm-page)">
-              {NAME.last}
+            <text x={600} y={424} fontSize={200} letterSpacing="0.01em" fill="#f3e8d8">
+              {SPLASH_NAME.last}
             </text>
           </g>
 
           <g clipPath={`url(#${clipId})`} textAnchor="middle">
             <text x={600} y={255} fontSize={215} letterSpacing="0.01em" fill="var(--color-vm-accent)">
-              {NAME.first}
+              {SPLASH_NAME.first}
             </text>
-            <text x={600} y={424} fontSize={200} letterSpacing="0.01em" fill="var(--color-vm-page)">
-              {NAME.last}
+            <text x={600} y={424} fontSize={200} letterSpacing="0.01em" fill="#f3e8d8">
+              {SPLASH_NAME.last}
             </text>
           </g>
         </svg>
@@ -379,19 +371,30 @@ const BrandIntro = () => {
         ))}
       </m.p>
 
-      <p className="vm-intro-headline text-vm-ink font-medium">
-        {INTRO.headline.map((line, index) => (
-          <m.span
-            key={line}
-            className="block"
-            initial={WRITTEN.hidden}
-            animate={started ? WRITTEN.shown : undefined}
-            transition={reveal(reduceMotion, start + 0.1 + index * 0.09, 1)}
-          >
-            {line}
-          </m.span>
-        ))}
-      </p>
+
+      <m.a
+        href="#contact"
+        className="vm-cta vm-intro-cta"
+        style={{ height: 52, backgroundColor: '#F8F1E6' }}
+        initial={WRITTEN.hidden}
+        animate={started ? WRITTEN.shown : undefined}
+        transition={reveal(reduceMotion, start + 0.35, 1)}
+      >
+        <span className="vm-cta-label">Start a project</span>
+        <span aria-hidden="true" className="vm-cta-mark">
+          <ArrowRight className="vm-cta-arrow vm-cta-arrow-out" strokeWidth={2} />
+          <ArrowRight className="vm-cta-arrow vm-cta-arrow-in" strokeWidth={2} />
+        </span>
+      </m.a>
+
+      <m.p
+        className="vm-midline text-vm-ink"
+        initial={WRITTEN.hidden}
+        animate={started ? WRITTEN.shown : undefined}
+        transition={reveal(reduceMotion, start + 0.5, 1)}
+      >
+        Your complete digital growth partner.
+      </m.p>
 
       <m.hr
         className="vm-intro-rule bg-vm-accent origin-left border-0"
@@ -400,37 +403,6 @@ const BrandIntro = () => {
         transition={reveal(reduceMotion, start + 0.45, 0.9)}
       />
 
-      <div className="vm-founder-details">
-        <m.p
-          className="vm-founder-name text-vm-ink font-medium"
-          initial={WRITTEN.hidden}
-          animate={started ? WRITTEN.shown : undefined}
-          transition={reveal(reduceMotion, start + 0.6, 1)}
-        >
-          {FOUNDER.name}
-        </m.p>
-        <m.p
-          className="vm-founder-title text-vm-muted"
-          initial={WRITTEN.hidden}
-          animate={started ? WRITTEN.shown : undefined}
-          transition={reveal(reduceMotion, start + 0.7, 1)}
-        >
-          {FOUNDER.title}
-        </m.p>
-        <dl className="vm-founder-stats">
-          {FOUNDER.stats.map((stat, index) => (
-            <m.div
-              key={stat.label}
-              initial={WRITTEN.hidden}
-              animate={started ? WRITTEN.shown : undefined}
-              transition={reveal(reduceMotion, start + 0.85 + index * 0.12, 1)}
-            >
-              <dt className="vm-founder-value text-vm-ink font-medium">{stat.value}</dt>
-              <dd className="vm-founder-label text-vm-muted">{stat.label}</dd>
-            </m.div>
-          ))}
-        </dl>
-      </div>
     </div>
   )
 }

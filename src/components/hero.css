@@ -1,14 +1,38 @@
 [data-slot='hero'],
 .vm-hero {
-  --color-vm-page: #f8f1e6;
-  --color-vm-ink: #5a0e25;
-  --color-vm-accent: #5a0e25;
-  --color-vm-muted: #77716e;
+  --color-vm-page: #3d0b1e;
+  --color-vm-ink: #f3e8d8;
+  --color-vm-accent: #d4b07a;
+  --color-vm-muted: #c9b5a6;
   --color-vm-paper: #efe5e9;
 
-  --font-vm-display: 'Argue', Georgia, serif;
-  --font-vm-sans: 'Argue', Georgia, serif;
+  --font-vm-display: 'Cormorant Garamond', Georgia, serif;
+  --font-vm-sans: 'Cormorant Garamond', Georgia, serif;
   --font-vm-mono: 'IBM Plex Mono', ui-monospace, 'Courier New', monospace;
+}
+
+/* Serif headline in the reference's style: regular weight, caps for the title, italic for the subline. */
+.vm-hero .vm-name {
+  font-weight: 600;
+  line-height: 0.9;
+  letter-spacing: -0.01em;
+}
+
+.vm-hero .vm-intro-headline {
+  font-size: max(30px, 42 * var(--vm-u, 1px));
+  white-space: nowrap;
+  width: max-content;
+  line-height: 1.05;
+  font-weight: 500;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.vm-hero .vm-intro-roles {
+  text-transform: none;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  font-size: max(16px, 19 * var(--vm-u, 1px));
 }
 
 .bg-vm-page {
@@ -137,13 +161,13 @@
 }
 
 .vm-name-first {
-  font-size: 18cqw;
+  font-size: 22cqw;
   margin-left: -0.039em;
 }
 
 .vm-name-last {
   align-self: flex-end;
-  font-size: 15.5cqw;
+  font-size: 19cqw;
   margin-right: -0.05em;
 }
 
@@ -266,7 +290,7 @@
 
   .vm-stage {
     position: relative;
-    min-height: calc(var(--vm-w) * 560 / 1440 + 40px + var(--vm-nav-clear));
+    min-height: max(calc(var(--vm-w) * 560 / 1440 + 40px + var(--vm-nav-clear)), 100svh);
     padding: 0;
   }
 
@@ -274,14 +298,14 @@
     --vm-u: max(min(100cqw / 1280, (100cqh - 40px) / 560), 100cqw / 1600);
     --vm-slack: max(0px, 100cqh - 620 * var(--vm-u));
     --vm-head: calc(55 * var(--vm-u));
-    --vm-founder-max: max(700 * var(--vm-u), 600px);
-    --vm-founder-left: max(100cqw - 1070 * var(--vm-u), 221px);
+    --vm-founder-max: max(1040 * var(--vm-u), 800px);
+    --vm-founder-left: 0px;
     --vm-top: max(
       var(--vm-nav-clear) + 10 * var(--vm-u) + var(--vm-slack) * 0.15,
       100cqh - var(--vm-founder-max) - var(--vm-head)
     );
-    --vm-founder-h: min(100cqh - var(--vm-top) - var(--vm-head), var(--vm-founder-max));
-    --vm-last-top: calc(var(--vm-top) + 230 * var(--vm-u));
+    --vm-founder-h: min(100cqh - 200px, var(--vm-founder-max));
+    --vm-last-top: calc(var(--vm-top) + 124 * var(--vm-u));
     position: absolute;
     inset: 0;
     display: block;
@@ -344,15 +368,17 @@
   .vm-name-first {
     top: calc(var(--vm-top) - 0.136em);
     left: -0.039em;
+    right: auto;
     margin: 0;
-    font-size: calc(245 * var(--vm-u));
+    font-size: calc(90 * var(--vm-u));
   }
 
   .vm-name-last {
     top: calc(var(--vm-last-top) - 0.136em);
-    right: -0.05em;
+    left: -0.039em;
+    right: auto;
     margin: 0;
-    font-size: calc(205 * var(--vm-u));
+    font-size: calc(92 * var(--vm-u));
   }
 
   .vm-figure::after {
@@ -362,7 +388,8 @@
   .vm-founder {
     z-index: 2;
     top: calc(100% - var(--vm-founder-h));
-    left: var(--vm-founder-left);
+    left: auto;
+    right: 0;
     height: var(--vm-founder-h);
   }
 
@@ -378,16 +405,37 @@
     margin: 0;
   }
 
-  .vm-intro-headline {
-    top: var(--vm-last-top);
+  .vm-midline {
+    position: absolute;
+    z-index: 3;
+    left: 36%;
+    top: calc(var(--vm-last-top) + 395 * var(--vm-u));
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: max(20px, 30 * var(--vm-u));
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  .vm-intro-cta {
+    position: absolute;
+    z-index: 3;
     left: 0;
+    top: calc(var(--vm-last-top) + 232 * var(--vm-u));
+  }
+
+  .vm-intro-headline {
+    top: calc(var(--vm-last-top) + 212 * var(--vm-u));
+    left: 0;
+    text-align: left;
     width: calc(250 * var(--vm-u));
     font-size: max(19px, 26 * var(--vm-u));
     line-height: 1.12;
   }
 
   .vm-intro-rule {
-    top: calc(var(--vm-last-top) + 74 * var(--vm-u));
+    top: calc(var(--vm-last-top) + 340 * var(--vm-u));
     left: 0;
     width: calc(52 * var(--vm-u));
   }
@@ -395,16 +443,17 @@
   .vm-founder-details {
     position: absolute;
     z-index: 3;
-    top: calc(var(--vm-last-top) + 100 * var(--vm-u));
-    left: 0;
+    top: calc(var(--vm-last-top) + 292 * var(--vm-u));
+    right: 0;
+    text-align: right;
     width: calc(250 * var(--vm-u));
     margin: 0;
   }
 
   .vm-intro-roles {
-    top: calc(var(--vm-last-top) + 170 * var(--vm-u));
-    right: 0;
-    justify-content: flex-end;
+    top: calc(var(--vm-last-top) + 175 * var(--vm-u));
+    left: 0;
+    justify-content: flex-start;
     gap: 0.4em 0.55em;
     font-size: max(10px, 11 * var(--vm-u));
     letter-spacing: 0.15em;
@@ -413,3 +462,25 @@
 }
 
 /* The ink button (.vm-cta*) now lives in ./buttons.css, shared with Navbar.jsx */
+
+/* Hero call to action uses the shared vm-cta button (buttons.css), placed under the descriptor. */
+.vm-intro-cta {
+  align-self: flex-start;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.vm-intro-cta .vm-cta-label {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.vm-midline {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.25rem;
+  pointer-events: none;
+}
