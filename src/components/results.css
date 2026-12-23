@@ -1,0 +1,13 @@
+/* Endless rows: the list is printed twice, so sliding by half its width loops without a seam */
+.gallery-row { overflow: hidden; }
+.gallery-track { display: flex; width: max-content; animation: gallery-slide var(--time, 60s) linear infinite; }
+.gallery-row[data-reverse='true'] .gallery-track { animation-direction: reverse; }
+.gallery-row:hover .gallery-track,
+.gallery-row:focus-within .gallery-track { animation-play-state: paused; }
+@keyframes gallery-slide { to { transform: translateX(-50%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery-row { overflow-x: auto; }
+  .gallery-track { animation: none; }
+  .gallery-track > [aria-hidden='true'] { display: none; }
+}

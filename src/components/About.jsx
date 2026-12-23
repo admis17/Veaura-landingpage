@@ -1,7 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
-import { animate, motion, useInView, useScroll, useTransform } from 'motion/react'
-import { ArrowUpRight, Bell, LayoutGrid, Repeat, Search, ShieldCheck, Users } from 'lucide-react'
+import { animate, motion, useInView, useReducedMotion, useScroll, useTransform } from 'motion/react'
+import {
+  ArrowUpRight, Bell, Building2, DraftingCompass, Hammer, Hotel, LayoutGrid, Map as MapIcon,
+  Repeat, Search, ShieldCheck, TrendingUp, Trees, Users, UtensilsCrossed,
+} from 'lucide-react'
 import './dashboard.css'
+import LampHeader from './ui/lamp-header'
+import PanelCarousel from './ui/panel-carousel'
 import wholeLogo from '../assets/instagram-whole.webp'
 import explodedLogo from '../assets/instagram-exploded.webp'
 
@@ -81,27 +86,30 @@ const parseStat = (value) => {
 const StatCard = ({ value, label, index }) => {
   const ref = useRef(null)
   const numberRef = useRef(null)
-  const inView = useInView(ref, { once: true, margin: '0px 0px -10% 0px' })
+  // replays each time the numbers come back into view, like the text above them
+  const inView = useInView(ref, { margin: '0px 0px -8% 0px' })
+  const still = useReducedMotion()
   const { num, decimals, suffix } = parseStat(value)
 
   useEffect(() => {
     if (!inView || !numberRef.current) return
     const controls = animate(0, num, {
-      duration: 1.6,
+      duration: 2,
+      delay: 0.9 + index * 0.18,
       ease: EASE,
       onUpdate: (current) => {
         numberRef.current.textContent = current.toFixed(decimals) + suffix
       },
     })
     return () => controls.stop()
-  }, [inView, num, decimals, suffix])
+  }, [inView, num, decimals, suffix, index])
 
   return (
     <motion.div
       ref={ref}
-      initial={{ opacity: 0, y: 16 }}
-      animate={inView ? { opacity: 1, y: 0 } : undefined}
-      transition={{ duration: 0.7, ease: EASE, delay: index * 0.1 }}
+      initial={still ? false : { opacity: 0, y: 28, filter: 'blur(8px)' }}
+      animate={still || inView ? { opacity: 1, y: 0, filter: 'blur(0px)' } : { opacity: 0, y: 28, filter: 'blur(8px)' }}
+      transition={{ duration: 1, ease: EASE, delay: inView ? 0.9 + index * 0.18 : 0 }}
     >
       <dt ref={numberRef} className="text-3xl font-medium tracking-tight text-ink sm:text-4xl">
         {value}
@@ -577,122 +585,47 @@ const LogoStory = () => {
 }
 
 // Content from the company profile sheet ("How We Work" and "Who We Serve").
-const STAGE_STEPS = [
-  ['1. Audit', 'A real diagnostic of your current presence, competitors, and gaps — before any content is planned'],
-  ['2. Roadmap', 'A written 30/60/90-day plan tied directly to your business goal, approved before we begin'],
-  ['3. Build', 'Production, campaigns, and automation delivered on documented systems, not guesswork'],
-  ['4. Prove', 'Monthly reporting tied to leads and bookings, with a quarterly business review for active partners'],
+const WHY_PANELS = [
+  { name: 'Audit', icon: Search, title: 'How we work: audit first.', text: 'A real diagnostic of your current presence, competitors, and gaps, before any content is planned.' },
+  { name: 'Roadmap', icon: MapIcon, title: 'A written roadmap.', text: 'A 30/60/90-day plan tied directly to your business goal, approved before we begin.' },
+  { name: 'Build', icon: Hammer, title: 'Then we build.', text: 'Production, campaigns, and automation delivered on documented systems, not guesswork.' },
+  { name: 'Prove', icon: TrendingUp, title: 'And we prove it.', text: 'Monthly reporting tied to leads and bookings, with a quarterly business review for active partners.' },
+  { name: 'Developers & builders', icon: Building2, title: 'Real estate developers and builders.', text: 'Construction-progress storytelling and lead nurture for a multi-month buying journey.' },
+  { name: 'Villas & farmhouses', icon: Trees, title: 'Luxury villas and farmhouses.', text: 'Cinematic brand storytelling for a lifestyle-and-investment purchase.' },
+  { name: 'Hotels & hospitality', icon: Hotel, title: 'Hotels and hospitality groups.', text: 'Authentic guest content and review management for fast booking decisions.' },
+  { name: 'Restaurants & cafes', icon: UtensilsCrossed, title: 'Restaurants and cafes.', text: 'Craveable, local-first content built to convert scrolling into footfall.' },
+  { name: 'Architects & interiors', icon: DraftingCompass, title: 'Architects and interior designers.', text: 'Portfolio-grade storytelling for a referral-driven, trust-based sale.' },
 ]
-const STAGE_SERVES = [
-  ['Real Estate Developers & Builders', 'construction-progress storytelling and lead nurture for a multi-month buying journey'],
-  ['Luxury Villas & Farmhouses', 'cinematic brand storytelling for a lifestyle-and-investment purchase'],
-  ['Hotels & Hospitality Groups', 'authentic guest content and review management for fast booking decisions'],
-  ['Restaurants & Cafes', 'craveable, local-first content built to convert scrolling into footfall'],
-  ['Architects & Interior Designers', 'portfolio-grade storytelling for a referral-driven, trust-based sale'],
-]
-
-// One line of the sequence. It fades in from the centre as its part of the scroll arrives, then leaves as the next one comes.
-const StageLine = ({ line, index, count, progress }) => {
-  const span = (0.97 - 0.45) / count
-  const start = 0.45 + index * span
-  const end = start + span
-  const opacity = useTransform(progress, [start, start + 0.012, end - 0.012, end], [0, 1, 1, 0])
-  const y = useTransform(progress, [start, start + 0.012, end - 0.012, end], [24, 0, 0, -24])
-  return (
-    <motion.div style={{ opacity, y }} className="absolute inset-0 flex flex-col items-center justify-center text-center">
-      <span className="text-xs font-semibold uppercase tracking-[0.18em] text-ink/60">{line.kicker}</span>
-      <span className="mt-3 text-2xl font-semibold text-maroon sm:text-3xl">{line.label}</span>
-      <span className="mt-3 max-w-[40rem] text-base leading-relaxed text-ink/80">{line.text}</span>
-    </motion.div>
-  )
-}
-
-const STAGE_LINES = [
-  ...STAGE_STEPS.map(([label, text]) => ({ kicker: 'How we work', label, text })),
-  ...STAGE_SERVES.map(([label, text]) => ({ kicker: 'Who we serve', label, text })),
-]
-
-// One logo slice. The outer slices spread to the edges as the section scrolls; the centre slice fades out.
-const StageSlice = ({ index, spread, progress }) => {
-  const x = useTransform(progress, [0, 0.7], ['0vw', `${spread}vw`])
-  const rotateY = useTransform(progress, [0, 0.7], [0, spread * 0.4])
-  const innerOpacity = useTransform(progress, [0.3, 0.42], [1, 0])
-  return (
-    <motion.img
-      src={wholeLogo}
-      alt={index === 2 ? 'Instagram logo' : ''}
-      aria-hidden={index === 2 ? undefined : 'true'}
-      style={{
-        x,
-        rotateY,
-        opacity: index === 2 ? innerOpacity : 1,
-        clipPath: `inset(0 ${100 - (index + 1) * 20}% 0 ${index * 20}%)`,
-      }}
-      className="absolute inset-0 h-full w-full object-contain"
-    />
-  )
-}
-
-// Scroll story: the logo splits into five slices, the edges spread out, and the section's content sits between them.
-const WhyStage = () => {
-  const ref = useRef(null)
-  const { scrollYProgress: progress } = useScroll({ target: ref, offset: ['start start', 'end end'] })
-  // The logo fills the middle of each slice's box, so slices 1 and 3 are the visible sides. They move out to the edges; the centre slice fades.
-  const SPREAD = [-45, -26, 0, 26, 45]
-
-  return (
-    <div ref={ref} className="relative h-[240svh]">
-      <div className="sticky top-0 flex h-svh flex-col items-center justify-center overflow-hidden">
-        <div className="relative aspect-[4/3] w-[60vw]" style={{ perspective: 1200 }}>
-          {SPREAD.map((spread, index) => (
-            <StageSlice key={index} index={index} spread={spread} progress={progress} />
-          ))}
-        </div>
-
-        <div className="pointer-events-none absolute inset-x-0 top-1/2 z-10 mx-auto w-[min(60vw,44rem)] -translate-y-1/2 text-center">
-          <div className="relative mt-10 h-[12rem]">
-            {STAGE_LINES.map((line, index) => (
-              <StageLine key={line.label} line={line} index={index} count={STAGE_LINES.length} progress={progress} />
-            ))}
-          </div>
-        </div>
-      </div>
-    </div>
-  )
-}
 
 export default function About() {
   return (
     <>
-    <section id="about" className="flex min-h-svh scroll-mt-28 flex-col justify-center border-t border-ink/10">
-      <div className="relative mx-auto w-full max-w-7xl px-6 py-16 lg:px-10 lg:py-10">
-        <DecodeText
-          text="Social media and business growth, from one founder-led team."
-          className="max-w-none text-5xl font-bold leading-[1.02] tracking-[-0.03em] text-ink sm:text-6xl lg:text-[3.6vw]"
-        />
-
-        <div className="relative mt-12 max-w-5xl">
-          <ScrollWords
-            accent="founder-led"
-            text="Veauraa Media is a social media and digital marketing agency, and a business growth partner. Strategy, content and performance marketing, under one roof and one founder-led team."
+    <section id="about">
+      <LampHeader
+        title="More than content. We build brands that grow."
+        paragraphs={[
+          'Veauraa Media is a growth agency that brings strategy, creativity, technology and performance marketing together under one roof. We help businesses sharpen their identity, reach the right people and turn marketing into real opportunities.',
+          'Real estate is where we start: we help developers, builders and property brands stand out, tell their project stories well and bring in enquiries. In time, we aim to serve businesses across many industries and markets.',
+        ]}
+      >
+        <dl className="relative z-10 mx-auto grid w-full max-w-5xl grid-cols-2 gap-x-8 gap-y-6 pt-8 text-center sm:grid-cols-4 [&_dd]:text-pearl/60 [&_dt]:text-pearl">
+          <motion.span
+            aria-hidden
+            className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#d4b07a]/60 to-transparent"
+            initial={{ scaleX: 0 }}
+            whileInView={{ scaleX: 1 }}
+            transition={{ duration: 1.4, ease: EASE, delay: 0.7 }}
           />
-          <span className="absolute -right-2 -top-6 rotate-[6deg] bg-maroon px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-pearl shadow-[3px_3px_0_#161616] lg:-right-8">
-            Founder-led
-          </span>
-        </div>
-
-        <div className="mt-16 grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <dl className="grid grid-cols-2 gap-x-8 gap-y-10 border-t border-ink/10 pt-10 sm:grid-cols-4 lg:col-span-8">
-            {STATS.map((stat, index) => (
-              <StatCard key={stat.value} value={stat.value} label={stat.label} index={index} />
-            ))}
-          </dl>
-        </div>
-      </div>
+          {STATS.map((stat, index) => (
+            <StatCard key={stat.value} value={stat.value} label={stat.label} index={index} />
+          ))}
+        </dl>
+      </LampHeader>
     </section>
 
-    <section id="comparison" className="scroll-mt-28 border-t border-ink/10">
-      <WhyStage />
+    <section id="comparison" className="flex min-h-svh flex-col justify-center border-t border-ink/10 pb-12 pt-24">
+      <h2 className="sr-only">How we work and who we serve</h2>
+      <PanelCarousel items={WHY_PANELS} action={{ label: 'Start a project', href: '#contact' }} />
     </section>
     </>
   )

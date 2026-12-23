@@ -4,8 +4,9 @@ import * as React from "react";
 import { useEffect, useRef, useState, useCallback } from "react";
 import { motion } from "motion/react";
 import { cn } from "../../lib/utils";
-import { ArrowRight, Mail, Phone, Headphones } from "lucide-react";
+import { ArrowRight, Mail, Phone } from "lucide-react";
 import { Button } from "./button";
+import "./lead-form.css";
 import * as SeparatorPrimitive from "@radix-ui/react-separator";
 import * as d3 from "d3";
 import { feature } from "topojson-client";
@@ -15,14 +16,32 @@ import type { GeoPermissibleObjects } from "d3";
 const smoothEase = [0.25, 0.1, 0.25, 1] as const;
 
 // Contact details from the Veauraa Media portfolio PDF (page 15).
+// lucide has no brand marks, so these two are drawn here
+const LinkedinIcon = ({ className }: { className?: string }) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden>
+    <path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4V21H3V9.5Zm6.5 0h3.8v1.6h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.2c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4V9.5Z" />
+  </svg>
+);
+const InstagramIcon = ({ className }: { className?: string }) => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className={className} aria-hidden>
+    <rect x="3" y="3" width="18" height="18" rx="5" />
+    <circle cx="12" cy="12" r="4" />
+    <circle cx="17.2" cy="6.8" r="1.2" fill="currentColor" stroke="none" />
+  </svg>
+);
+
+// Contact details from the Veauraa Media portfolio PDF (page 15). Links in one row share a line, split by "/".
 const CONTACT_LINKS = [
+  { icon: Mail, links: [{ label: "contact.veauramedia@gmail.com", href: "mailto:contact.veauramedia@gmail.com" }] },
   {
-    icon: Mail,
-    label: "contact.veauramedia@gmail.com",
-    href: "mailto:contact.veauramedia@gmail.com",
+    icon: Phone,
+    links: [
+      { label: "+91 72084 69258", href: "tel:+917208469258" },
+      { label: "+91 90220 53215", href: "tel:+919022053215" },
+    ],
   },
-  { icon: Phone, label: "+91 72084 69258", href: "tel:+917208469258" },
-  { icon: Headphones, label: "+91 90220 53215", href: "tel:+919022053215" },
+  { icon: LinkedinIcon, links: [{ label: "LinkedIn", href: "https://www.linkedin.com/in/veaura-media-319226444/" }] },
+  { icon: InstagramIcon, links: [{ label: "@veauraa.media", href: "https://www.instagram.com/veauraa.media/" }] },
 ];
 
 interface GlobeWireframeProps {
@@ -709,21 +728,33 @@ export default function ContactWithGlobe({
             </div>
 
             <div className="flex flex-col gap-3">
-              {CONTACT_LINKS.map(({ icon: Icon, label, href }, i) => (
-                <motion.a
-                  key={label}
-                  href={href}
+              {CONTACT_LINKS.map(({ icon: Icon, links }, i) => (
+                <motion.div
+                  key={links[0].href}
                   initial={{ opacity: 0, x: -12 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: 0.3 + i * 0.1, ease: smoothEase }}
-                  className="group flex items-center gap-3 w-fit text-sm text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors duration-200"
+                  className="group flex items-center gap-3 w-fit text-sm text-zinc-500 dark:text-zinc-400"
                 >
                   <div className="w-8 h-8 rounded-lg bg-zinc-100 dark:bg-zinc-800/80 border border-zinc-200 dark:border-zinc-700 group-hover:border-rose-300 dark:group-hover:border-rose-500/40 group-hover:bg-rose-50 dark:group-hover:bg-rose-500/10 flex items-center justify-center shrink-0 transition-all duration-200">
                     <Icon className="w-3.5 h-3.5 text-zinc-400 dark:text-zinc-500 group-hover:text-rose-500 dark:group-hover:text-rose-400 transition-colors duration-200" />
                   </div>
-                  {label}
-                </motion.a>
+                  <div className="flex flex-wrap items-center gap-x-2">
+                    {links.map(({ label, href }, n) => (
+                      <React.Fragment key={href}>
+                        {n > 0 && <span aria-hidden>/</span>}
+                        <a
+                          href={href}
+                          {...(href.startsWith("http") && { target: "_blank", rel: "noopener noreferrer" })}
+                          className="whitespace-nowrap hover:text-zinc-900 dark:hover:text-white transition-colors duration-200"
+                        >
+                          {label}
+                        </a>
+                      </React.Fragment>
+                    ))}
+                  </div>
+                </motion.div>
               ))}
             </div>
 
@@ -746,7 +777,8 @@ export default function ContactWithGlobe({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 1.0, delay: 0.35, ease: smoothEase }}
-            className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 sm:p-8 flex flex-col gap-5"
+            onViewportEnter={(entry) => entry?.target.classList.add("is-in")}
+            className="lead-form rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 sm:p-8 flex flex-col gap-5"
           >
             <div>
               <h3 className="text-lg font-semibold text-zinc-900 dark:text-white mb-0.5">Send a message</h3>
@@ -815,7 +847,7 @@ export default function ContactWithGlobe({
             <Button
               type="submit"
               disabled={sendState === "sending"}
-              className="w-fit h-11 px-8 rounded-xl font-semibold text-sm bg-zinc-900 hover:bg-zinc-800 dark:bg-white dark:hover:bg-zinc-100 text-white dark:text-zinc-900 group disabled:opacity-60"
+              className="lead-submit w-fit h-11 px-8 rounded-xl font-semibold text-sm bg-zinc-900 hover:bg-zinc-800 dark:bg-white dark:hover:bg-zinc-100 text-white dark:text-zinc-900 group disabled:opacity-60"
             >
               {sendState === "sending" ? "Sending…" : "Submit"}
               <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />

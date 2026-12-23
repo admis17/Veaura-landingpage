@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { AnimatePresence, motion, useScroll, useTransform } from 'motion/react'
-import { X } from 'lucide-react'
+import { AnimatePresence, motion } from 'motion/react'
+import { ArrowRight, X } from 'lucide-react'
+import './results.css'
 
 const EASE = [0.16, 1, 0.3, 1]
 
@@ -121,16 +122,105 @@ function ClientDetail({ client, onClose }) {
   )
 }
 
-export default function Results() {
-  const sectionRef = useRef(null)
-  const trackRef = useRef(null)
-  const wrapRef = useRef(null)
-  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start start', 'end end'] })
+// Stand-in artwork in the brand colours, used until a client's photos or videos are uploaded
+const ART = [
+  'radial-gradient(circle at 70% 30%, #f1d9a8 0 13%, transparent 13.5%), linear-gradient(170deg, #c9a56d, #8a3a55 55%, #3d0b1e)',
+  'linear-gradient(200deg, #5a0e25, #2a0712)',
+  'radial-gradient(120% 90% at 20% 100%, #e8a48f, transparent 60%), linear-gradient(160deg, #6d1530, #2a0712)',
+  'repeating-linear-gradient(115deg, transparent 0 26px, rgb(212 176 122 / 0.16) 26px 28px), linear-gradient(150deg, #7a5a2e, #3d2a14)',
+  'radial-gradient(circle at 50% 115%, #d4b07a 0 30%, rgb(212 176 122 / 0.35) 42%, transparent 58%), linear-gradient(#2a0712, #5a0e25)',
+]
+// tile widths as a multiple of the row height: wide, tall and in between
+const SHAPES = [1.75, 0.62, 1.05, 0.62, 1.75, 0.8]
 
-  // How far the track travels to show its last card, in px. Measured so it fits any width.
-  const [range, setRange] = useState(0)
-  const rangeRef = useRef(0)
-  const x = useTransform(scrollYProgress, (p) => -p * rangeRef.current)
+// Repeat a short list until a row is wider than the screen
+const fill = (list, min) => (list.length ? Array.from({ length: Math.max(min, list.length) }, (_, i) => list[i % list.length]) : [])
+
+// The list twice over; the second copy is only there to make the loop seamless
+function Marquee({ items, reverse, seconds, children }) {
+  return (
+    <div className="gallery-row py-1.5" data-reverse={!!reverse}>
+      <div className="gallery-track" style={{ '--time': `${items.length * seconds}s` }}>
+        {[0, 1].map((copy) =>
+          items.map((item, i) => (
+            <div key={`${copy}-${i}`} className="shrink-0 px-1.5" aria-hidden={copy === 1 || undefined}>
+              {children(item, i, copy)}
+            </div>
+          )),
+        )}
+      </div>
+    </div>
+  )
+}
+
+function WorkTile({ tile, index, hidden, onOpen }) {
+  const { item, client, clientIndex } = tile
+  return (
+    <button
+      type="button"
+      onClick={() => onOpen(clientIndex)}
+      tabIndex={hidden ? -1 : 0}
+      aria-haspopup="dialog"
+      aria-label={`${client.name}: open story`}
+      className="group relative block h-[clamp(9rem,31svh,18rem)] overflow-hidden rounded-2xl text-left text-pearl"
+      style={{ aspectRatio: SHAPES[index % SHAPES.length], background: ART[index % ART.length] }}
+    >
+      {item.video ? (
+        <video src={item.video} className="absolute inset-0 h-full w-full object-cover" autoPlay loop muted playsInline />
+      ) : item.src ? (
+        <img src={item.src} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+      ) : null}
+      <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/55 to-transparent p-4 pt-10 text-[0.65rem] font-semibold uppercase tracking-[0.2em]">
+        {client.name}
+      </span>
+    </button>
+  )
+}
+
+function StoryCard({ entry, hidden, onOpen }) {
+  const { client, clientIndex } = entry
+  const cover = client.after || client.work.find((w) => w.src)?.src
+  return (
+    <button
+      type="button"
+      onClick={() => onOpen(clientIndex)}
+      tabIndex={hidden ? -1 : 0}
+      aria-haspopup="dialog"
+      className="group relative flex h-[clamp(13rem,38svh,20rem)] w-[clamp(12rem,19vw,17rem)] flex-col items-center justify-center overflow-hidden rounded-2xl border border-ink/10 bg-[#fffaf2] text-ink transition-colors duration-500 hover:text-pearl focus-visible:text-pearl"
+    >
+      {/* the artwork waiting behind the card */}
+      <span
+        aria-hidden
+        className="absolute inset-0 scale-110 bg-cover bg-center opacity-0 transition duration-500 group-hover:scale-100 group-hover:opacity-100 group-focus-visible:scale-100 group-focus-visible:opacity-100"
+        style={{ background: cover ? `linear-gradient(rgb(0 0 0 / 0.35), rgb(0 0 0 / 0.45)), url("${cover}") center / cover` : ART[clientIndex % ART.length] }}
+      />
+      {client.logo ? (
+        <img src={client.logo} alt={client.name} className="relative max-h-16 max-w-[70%] object-contain" />
+      ) : (
+        <span className="relative text-2xl font-semibold tracking-tight">{client.name}</span>
+      )}
+      <span className="absolute bottom-5 flex items-center gap-1.5 text-sm font-medium">
+        Read story
+        <ArrowRight size={15} aria-hidden className="transition-transform group-hover:translate-x-1" />
+      </span>
+    </button>
+  )
+}
+
+const Head = ({ title, action }) => (
+  <motion.div
+    className="mx-auto flex w-full max-w-7xl flex-wrap items-end justify-between gap-4 px-6 lg:px-10"
+    initial={{ opacity: 0, y: 24 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true, amount: 0.5 }}
+    transition={{ duration: 0.8, ease: EASE }}
+  >
+    <h2 className="text-3xl font-medium leading-[1.05] tracking-tight text-ink sm:text-5xl">{title}</h2>
+    {action}
+  </motion.div>
+)
+
+export default function Results() {
   const [openIndex, setOpenIndex] = useState(null)
 
   // Clients and their media come from the admin-managed API; the placeholders show until it answers.
@@ -144,46 +234,49 @@ export default function Results() {
       .catch(() => {})
   }, [])
 
-  useEffect(() => {
-    const measure = () => {
-      const track = trackRef.current
-      const wrap = wrapRef.current
-      if (!track || !wrap) return
-      const next = Math.max(0, track.scrollWidth - wrap.clientWidth)
-      rangeRef.current = next
-      setRange(next)
-    }
-    measure()
-    const ro = new ResizeObserver(measure)
-    if (trackRef.current) ro.observe(trackRef.current)
-    if (wrapRef.current) ro.observe(wrapRef.current)
-    return () => ro.disconnect()
-  }, [])
-
   const close = () => setOpenIndex(null)
 
-  return (
-    <section id="results" ref={sectionRef} data-range={range} className="relative h-[280svh] scroll-mt-28 border-t border-ink/10">
-      <div className="sticky top-0 flex h-svh flex-col justify-center overflow-hidden">
-        <div className="mx-auto w-full max-w-7xl px-6 lg:px-10">
-          <h2 className="text-3xl font-medium leading-[1.05] tracking-tight text-ink sm:text-4xl">Media gallery.</h2>
-        </div>
+  // Deal work out one piece per client per round, so neighbours are different clients
+  const rounds = Math.max(1, ...clients.map((c) => c.work.length))
+  const tiles = Array.from({ length: rounds }, (_, round) =>
+    clients.map((client, clientIndex) => {
+      const item = client.work[round] ?? (round === 0 ? {} : null)
+      return item && { item, client, clientIndex }
+    }),
+  )
+    .flat()
+    .filter(Boolean)
+  const top = fill(tiles.filter((_, i) => i % 2 === 0).slice(0, 10), 8)
+  const bottom = fill(tiles.length > 1 ? tiles.filter((_, i) => i % 2 === 1).slice(0, 10) : tiles, 8)
+  const stories = fill(clients.map((client, clientIndex) => ({ client, clientIndex })), 8)
 
-        <div ref={wrapRef} className="relative mt-10 overflow-hidden">
-          <motion.div ref={trackRef} style={{ x }} className="flex w-max gap-[2vw] px-[6vw]">
-            {clients.map((client, i) => (
-              <button
-                type="button"
-                key={client.name}
-                onClick={() => setOpenIndex(i)}
-                aria-haspopup="dialog"
-                className="relative flex h-[min(58svh,30rem)] w-[clamp(260px,30vw,440px)] shrink-0 items-end overflow-hidden rounded-[1.75rem] p-6 text-left text-pearl transition-transform duration-300 hover:-translate-y-1"
-                style={{ backgroundColor: client.tint }}
-              >
-                <span className="text-xs font-semibold uppercase tracking-[0.2em] text-pearl/85">{client.name}</span>
-              </button>
-            ))}
-          </motion.div>
+  return (
+    <section id="results" className="border-t border-ink/10">
+      <div className="flex min-h-svh flex-col justify-center pb-10 pt-24">
+        <Head
+          title="Media gallery."
+          action={
+            <a href="#contact" className="rounded-lg bg-maroon px-4 py-2.5 text-sm font-semibold text-pearl transition-colors hover:bg-[#3d0b1e]">
+              Start a project
+            </a>
+          }
+        />
+        <div className="mt-7">
+          <Marquee items={top} seconds={7}>
+            {(tile, i, copy) => <WorkTile tile={tile} index={i} hidden={copy === 1} onOpen={setOpenIndex} />}
+          </Marquee>
+          <Marquee items={bottom} seconds={8.5} reverse>
+            {(tile, i, copy) => <WorkTile tile={tile} index={i + 3} hidden={copy === 1} onOpen={setOpenIndex} />}
+          </Marquee>
+        </div>
+      </div>
+
+      <div className="flex min-h-[75svh] flex-col justify-center pb-16 pt-10">
+        <Head title="Client stories." />
+        <div className="mt-8">
+          <Marquee items={stories} seconds={5.5}>
+            {(entry, _i, copy) => <StoryCard entry={entry} hidden={copy === 1} onOpen={setOpenIndex} />}
+          </Marquee>
         </div>
       </div>
 

@@ -1,0 +1,18 @@
+/* The custom-offer button: brushed gold with a band of light passing over it */
+.offer-cta {
+  background: linear-gradient(110deg, #d4b07a 0 38%, #fff0cf 50%, #d4b07a 62% 100%);
+  background-size: 260% 100%;
+  animation: offer-shine 3.8s ease-in-out infinite;
+  box-shadow: 0 10px 24px -12px rgb(212 176 122 / 0.9);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.offer-cta:hover { transform: translateY(-2px); box-shadow: 0 16px 30px -12px rgb(212 176 122 / 1); }
+.offer-cta__arrow { transition: transform 0.25s; }
+.offer-cta:hover .offer-cta__arrow { transform: translateX(4px); }
+@keyframes offer-shine {
+  0% { background-position: 100% 0; }
+  60%, 100% { background-position: 0 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .offer-cta { animation: none; }
+}

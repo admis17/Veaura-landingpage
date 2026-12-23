@@ -1,4 +1,6 @@
+import { ArrowRight, Sparkles } from 'lucide-react'
 import { CoinPlanPicker } from './ui/coin-plan-picker'
+import './pricing.css'
 
 // Packages from the Veauraa Media brief: monthly real estate service packages (INR).
 const PLANS = [
@@ -62,17 +64,28 @@ const PLANS = [
   },
 ]
 
+const CustomOffer = () => (
+  <div className="rounded-[22px] border border-[#d4b07a]/45 bg-[#d4b07a]/10 p-3 text-center">
+    <p className="text-[14.5px] font-semibold leading-tight">Your ambition deserves its own plan.</p>
+    <a href="#contact" className="offer-cta mt-2.5 flex h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-2 text-[13px] sm:gap-2 sm:px-5 sm:text-[14px] font-semibold text-[#3d0b1e]">
+      <Sparkles size={15} aria-hidden />
+      Request a bespoke proposal
+      <ArrowRight size={15} aria-hidden className="offer-cta__arrow" />
+    </a>
+  </div>
+)
+
 export default function Pricing() {
   return (
     <section
       id="pricing"
-      className="flex min-h-svh scroll-mt-28 flex-col justify-center border-t border-ink/10 px-6 py-16 lg:px-10"
+      className="flex min-h-svh flex-col justify-center border-t border-ink/10 px-6 pb-4 pt-20 lg:px-10"
     >
       <div className="mx-auto w-full max-w-7xl">
         <h2 className="text-center text-4xl font-medium leading-[1.05] tracking-tight text-ink sm:text-5xl">
           Choose your growth.
         </h2>
-        <div className="theme-ink mt-8 rounded-[36px] lg:mt-10">
+        <div className="theme-ink mt-5 rounded-[36px]">
           <CoinPlanPicker
             plans={PLANS}
             layout="horizontal"
@@ -80,6 +93,7 @@ export default function Pricing() {
             eyebrow="Partnership packages"
             footnote="Prices are per month and indicative. Professional shoots, landing pages and CRM setup are quoted separately. Ad spend is billed separately."
             showBilling={false}
+            aside={<CustomOffer />}
           />
         </div>
       </div>

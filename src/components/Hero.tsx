@@ -6,6 +6,7 @@ import { ArrowRight } from 'lucide-react'
 import founderPhoto from '../assets/founder.webp'
 import '../components/buttons.css'
 import './hero.css'
+import KineticGrid from './ui/kinetic-grid'
 
 const cn = (...classes: Array<string | false | null | undefined>) => classes.filter(Boolean).join(' ')
 
@@ -15,6 +16,16 @@ const FLOOD = { fromRadius: 70, toRadius: 760 }
 
 const NAME = { first: 'CREATING AN AURA', last: 'AROUND BRANDS' }
 const SPLASH_NAME = { first: 'VEAURAA', last: 'MEDIA' }
+
+const FOUNDER = {
+  name: 'Gudiya Chauhan',
+  title: 'Creator. Realtor. Founder.',
+  stats: [
+    { value: '1M+', label: 'YouTube' },
+    { value: '200K', label: 'Instagram' },
+    { value: '8 yrs', label: 'Creating' },
+  ],
+}
 
 const INTRO = {
   roles: ['360° Digital Marketing, Creative & Business Growth Agency.'],
@@ -354,6 +365,15 @@ const BrandIntro = () => {
   return (
     <div className="vm-intro">
       <m.p
+        className="vm-promise"
+        initial={WRITTEN.hidden}
+        animate={started ? WRITTEN.shown : undefined}
+        transition={reveal(reduceMotion, start, 0.9)}
+      >
+        Strategy. Creativity. Growth.
+      </m.p>
+
+      <m.p
         className="vm-intro-roles text-vm-ink font-medium uppercase"
         initial={WRITTEN.hidden}
         animate={started ? WRITTEN.shown : undefined}
@@ -395,6 +415,38 @@ const BrandIntro = () => {
       >
         Your complete digital growth partner.
       </m.p>
+
+      <div className="vm-founder-details">
+        <m.p
+          className="vm-founder-name text-vm-ink font-medium"
+          initial={WRITTEN.hidden}
+          animate={started ? WRITTEN.shown : undefined}
+          transition={reveal(reduceMotion, start + 0.6, 1)}
+        >
+          {FOUNDER.name}
+        </m.p>
+        <m.p
+          className="vm-founder-title text-vm-muted"
+          initial={WRITTEN.hidden}
+          animate={started ? WRITTEN.shown : undefined}
+          transition={reveal(reduceMotion, start + 0.7, 1)}
+        >
+          {FOUNDER.title}
+        </m.p>
+        <dl className="vm-founder-stats">
+          {FOUNDER.stats.map((stat, index) => (
+            <m.div
+              key={stat.label}
+              initial={WRITTEN.hidden}
+              animate={started ? WRITTEN.shown : undefined}
+              transition={reveal(reduceMotion, start + 0.85 + index * 0.12, 1)}
+            >
+              <dt className="vm-founder-value text-vm-ink font-medium">{stat.value}</dt>
+              <dd className="vm-founder-label text-vm-muted">{stat.label}</dd>
+            </m.div>
+          ))}
+        </dl>
+      </div>
 
       <m.hr
         className="vm-intro-rule bg-vm-accent origin-left border-0"
@@ -498,6 +550,7 @@ export default function Hero() {
         onPointerMove={handlePointerMove}
         onPointerLeave={handlePointerLeave}
       >
+        <KineticGrid />
         <VmInkOutlineFilter />
         {cursorActive && <InkCursor />}
         {!reduceMotion && <InkSplash onOpen={handleSplashOpen} />}

@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { motion } from "motion/react";
 import * as THREE from "three";
 import { SVGLoader } from "three/examples/jsm/loaders/SVGLoader.js";
 import { Check, CheckCircle } from "@phosphor-icons/react";
@@ -62,6 +63,8 @@ export interface CoinPlanPickerProps extends Omit<React.HTMLAttributes<HTMLDivEl
   emblem?: string;
   eyebrow?: string;
   footnote?: string;
+  /** Extra block at the foot of the card: left column when horizontal, last when stacked */
+  aside?: React.ReactNode;
   currency?: string;
   /** Show the monthly / yearly switch */
   showBilling?: boolean;
@@ -280,7 +283,7 @@ function createScene(mount: HTMLDivElement, coinsIn: SceneInput[], live: SceneLi
 
   const count = coinsIn.length;
   const stepAngle = (Math.PI * 2) / Math.max(count, 3);
-  const SPREAD = 2.95; // how far the side coins sit to the left and right
+  const SPREAD = 2.45; // how far the side coins sit to the left and right
   const DEPTH = 1.5; // how far back they sit
   const GLOW = 6.9; // size of the neon plane
 
@@ -466,7 +469,7 @@ function createScene(mount: HTMLDivElement, coinsIn: SceneInput[], live: SceneLi
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     // narrow stages pull the camera back so the side coins stay in frame
-    camera.position.z = camera.aspect < 1.2 ? 9 * (1.2 / camera.aspect) : 9;
+    camera.position.z = camera.aspect < 1.75 ? 9 * (1.75 / camera.aspect) : 9;
     camera.updateProjectionMatrix();
   };
   const ro = new ResizeObserver(resize);
@@ -503,6 +506,7 @@ export function CoinPlanPicker({
   eyebrow = "Choose your plan",
   footnote = "Cancel anytime. 14-day money-back guarantee.",
   currency = "$",
+  aside,
   showBilling = true,
   yearlyDiscount = 0.2,
   fontFamily = FONT,
@@ -572,7 +576,7 @@ export function CoinPlanPicker({
     <div
       className={cn(
         "relative mx-auto w-full overflow-hidden rounded-[36px] border border-border bg-card/70 text-card-foreground shadow-[0_40px_80px_-40px_rgba(0,0,0,.45)] backdrop-blur-3xl",
-        horizontal ? "grid max-w-[1040px] grid-cols-1 items-start gap-x-10 p-6 lg:grid-cols-2 lg:p-10" : "max-w-[440px] p-5 min-[400px]:p-6",
+        horizontal ? "grid max-w-[1040px] grid-cols-1 items-start gap-x-10 p-6 lg:grid-cols-2 lg:p-8" : "max-w-[440px] p-5 min-[400px]:p-6",
         className,
       )}
       style={{ fontFamily, ...style }}
@@ -602,7 +606,7 @@ export function CoinPlanPicker({
       <div
         className={cn(
           "relative",
-          horizontal ? "h-[340px] lg:col-start-1 lg:row-span-3 lg:row-start-2 lg:h-[clamp(300px,calc(100svh-400px),480px)]" : "-mx-5 mt-1 min-[400px]:-mx-6",
+          horizontal ? "h-[340px] lg:col-start-1 lg:row-start-2 lg:h-auto lg:min-h-[230px] lg:self-stretch" : "-mx-5 mt-1 min-[400px]:-mx-6",
         )}
         style={horizontal ? undefined : { aspectRatio: "4 / 3" }}
       >
@@ -646,19 +650,8 @@ export function CoinPlanPicker({
         role="radiogroup"
         aria-label={eyebrow}
         onKeyDown={onKeys}
-        className={cn("relative grid rounded-full bg-muted p-1", horizontal && "lg:col-start-2 lg:row-start-1")}
-        style={{ gridTemplateColumns: `repeat(${plans.length}, minmax(0, 1fr))` }}
+        className={cn("relative grid grid-cols-2 gap-1 rounded-[22px] bg-muted p-1 sm:flex sm:justify-between sm:rounded-full", horizontal && "lg:col-start-2 lg:row-start-1")}
       >
-        <span
-          aria-hidden
-          className="pointer-events-none absolute bottom-1 top-1 rounded-full bg-background shadow-[0_1px_4px_rgba(0,0,0,.18)]"
-          style={{
-            left: 4,
-            width: `calc((100% - 8px) / ${plans.length})`,
-            transform: `translateX(${activeIndex * 100}%)`,
-            transition: "transform .5s cubic-bezier(.3, 1.3, .4, 1)",
-          }}
-        />
         {plans.map((p, i) => (
           <button
             key={p.id}
@@ -669,10 +662,18 @@ export function CoinPlanPicker({
             tabIndex={i === activeIndex ? 0 : -1}
             onClick={() => choose(i)}
             className={cn(
-              "relative z-10 flex h-10 min-w-0 items-center justify-center gap-2 whitespace-nowrap rounded-full px-1 text-[11.5px] font-semibold outline-none transition-colors duration-300 focus-visible:ring-2 focus-visible:ring-ring sm:px-2 sm:text-[13.5px]",
+              "relative z-10 flex h-10 min-w-0 items-center justify-center gap-2 whitespace-nowrap rounded-full px-2.5 text-[12.5px] font-semibold outline-none transition-colors duration-300 focus-visible:ring-2 focus-visible:ring-ring sm:gap-1.5",
               i === activeIndex ? "text-foreground" : "text-muted-foreground hover:text-foreground",
             )}
           >
+            {i === activeIndex && (
+              <motion.span
+                layoutId={`${group}-pill`}
+                aria-hidden
+                className="absolute inset-0 -z-10 rounded-full bg-background shadow-[0_1px_4px_rgba(0,0,0,.18)]"
+                transition={{ type: "spring", stiffness: 420, damping: 34 }}
+              />
+            )}
             <span
               className="hidden h-2.5 w-2.5 shrink-0 rounded-full sm:block"
               style={{ background: `linear-gradient(135deg, #fff, ${metals[i].rim} 45%, ${metals[i].face})`, boxShadow: `0 0 8px ${metals[i].glow}` }}
@@ -760,6 +761,7 @@ export function CoinPlanPicker({
       {footnote && (
         <p className={cn("mt-3 text-center text-[12px] text-muted-foreground", horizontal && "lg:col-start-2 lg:row-start-4 lg:text-left")}>{footnote}</p>
       )}
+      {aside && <div className={cn("relative mt-4", horizontal && "lg:col-start-1 lg:row-span-2 lg:row-start-3 lg:self-end")}>{aside}</div>}
     </div>
   );
 }

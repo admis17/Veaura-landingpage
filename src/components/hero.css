@@ -82,6 +82,8 @@
   container-type: inline-size;
   min-height: 100svh;
   overflow: clip;
+  /* keeps the kinetic grid canvas behind the content but above the page colour */
+  isolation: isolate;
 }
 
 @media (min-width: 640px) {
@@ -304,7 +306,7 @@
       var(--vm-nav-clear) + 10 * var(--vm-u) + var(--vm-slack) * 0.15,
       100cqh - var(--vm-founder-max) - var(--vm-head)
     );
-    --vm-founder-h: min(100cqh - 200px, var(--vm-founder-max));
+    --vm-founder-h: min(100cqh - 170px, var(--vm-founder-max));
     --vm-last-top: calc(var(--vm-top) + 124 * var(--vm-u));
     position: absolute;
     inset: 0;
@@ -443,10 +445,10 @@
   .vm-founder-details {
     position: absolute;
     z-index: 3;
-    top: calc(var(--vm-last-top) + 292 * var(--vm-u));
-    right: 0;
-    text-align: right;
+    top: calc(var(--vm-last-top) + 212 * var(--vm-u));
+    left: 39%;
     width: calc(250 * var(--vm-u));
+    max-width: none;
     margin: 0;
   }
 
@@ -483,4 +485,89 @@
   font-weight: 500;
   font-size: 1.25rem;
   pointer-events: none;
+}
+
+/* Phones, tablets and narrow windows (everything except the desktop composition): the tagline sits
+   above the photo, sized to fit the width, with no backdrop block behind the founder. */
+@media not all and (min-width: 1024px) and (min-aspect-ratio: 5/4) {
+  .vm-name {
+    line-height: 1.15;
+    align-items: flex-start;
+  }
+
+  .vm-name-first,
+  .vm-name-last {
+    align-self: flex-start;
+    margin: 0;
+    font-size: 9.4cqw;
+    letter-spacing: 0;
+  }
+
+  /* Reserves the photo's room under the title */
+  .vm-figure::after {
+    width: 100%;
+    height: 90cqw;
+    margin: 0;
+    background: none;
+  }
+
+  .vm-founder {
+    top: auto;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 90cqw;
+    margin-inline: auto;
+  }
+}
+
+@media not all and (min-width: 1024px) and (min-aspect-ratio: 5/4) {
+  .vm-midline {
+    margin: 22px 0 18px;
+  }
+}
+
+/* Founder details in the serif hero: sizes tuned up, as the serif runs smaller than the old sans */
+.vm-hero .vm-founder-name {
+  font-size: 24px;
+}
+
+.vm-hero .vm-founder-title {
+  font-size: 17px;
+  font-style: italic;
+}
+
+.vm-hero .vm-founder-value {
+  font-size: 26px;
+}
+
+.vm-hero .vm-founder-label {
+  font-size: 12px;
+}
+
+/* The cursor spotlight reveals the founder in colour, warmed so the white shirt does not read blue */
+.vm-layer-ink .vm-founder-photo {
+  filter: sepia(0.25) saturate(1.1);
+}
+
+/* Brand promise, directly under the title */
+.vm-promise {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 600;
+  font-size: 1.5rem;
+  color: var(--color-vm-accent);
+  margin-bottom: 14px;
+}
+
+@media (min-width: 1024px) and (min-aspect-ratio: 5/4) {
+  .vm-promise {
+    position: absolute;
+    z-index: 3;
+    left: 0;
+    top: calc(var(--vm-last-top) + 112 * var(--vm-u));
+    margin: 0;
+    font-size: max(24px, 34 * var(--vm-u));
+    color: var(--color-vm-ink);
+    white-space: nowrap;
+  }
 }

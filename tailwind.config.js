@@ -32,7 +32,7 @@ export default {
         serif: ['Argue', 'Georgia', 'serif'],
       },
       screens: {
-        nav: '760px',
+        nav: '1040px',
       },
       transitionTimingFunction: {
         spring: 'cubic-bezier(0.34, 1.56, 0.64, 1)',

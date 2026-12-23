@@ -1,0 +1,60 @@
+/* A light that travels round the card's edge. On hover the whole edge ignites and the card goes dark. */
+@property --glow-angle { syntax: '<angle>'; inherits: true; initial-value: 0deg; }
+@property --glow { syntax: '<color>'; inherits: true; initial-value: #d8a550; }
+
+.glow-card { position: relative; animation: glow-spin 5s linear infinite, glow-hue 9s ease-in-out infinite; }
+@keyframes glow-spin { to { --glow-angle: 360deg; } }
+@keyframes glow-hue {
+  0%, 100% { --glow: #d8a550; }
+  35% { --glow: #e8788c; }
+  70% { --glow: #b02a58; }
+}
+
+.glow-card__body {
+  position: relative;
+  border: 1px solid rgb(201 165 109 / 0.3);
+  background: linear-gradient(165deg, #fffdf9 0%, #fbf2e2 55%, #f1dfc0 100%);
+  color: #5a0e25;
+  transition: background-color 0.5s, color 0.5s, border-color 0.5s;
+}
+/* gradients can't transition, so the dark face fades in over the light one */
+.glow-card__body::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(120% 90% at 50% 0%, #2c0c16 0%, #110508 70%);
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+.glow-card__body > * { position: relative; }
+.glow-card__title { transition: color 0.5s, text-shadow 0.5s; }
+
+/* the travelling edge: a conic sweep masked down to a 2px ring */
+.glow-card__edge,
+.glow-card__halo {
+  position: absolute;
+  inset: 0;
+  border-radius: 1.5rem;
+  pointer-events: none;
+  background: conic-gradient(from var(--glow-angle), transparent 0 58%, var(--glow) 82%, #fff1d6 90%, var(--glow) 94%, transparent 100%);
+}
+.glow-card__edge {
+  padding: 2px;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+.glow-card__halo { filter: blur(18px); opacity: 0.4; transition: opacity 0.5s; }
+
+.glow-card:hover .glow-card__body::before { opacity: 1; }
+.glow-card:hover .glow-card__body { border-color: var(--glow); }
+.glow-card:hover .glow-card__title { color: color-mix(in srgb, var(--glow) 35%, #fff4e2); text-shadow: 0 0 18px color-mix(in srgb, var(--glow) 60%, transparent); }
+.glow-card:hover .glow-card__edge,
+.glow-card:hover .glow-card__halo { background: var(--glow); }
+.glow-card:hover .glow-card__halo { opacity: 0.75; }
+
+@media (prefers-reduced-motion: reduce) {
+  .glow-card { animation: none; }
+  .glow-card__edge, .glow-card__halo { display: none; }
+}

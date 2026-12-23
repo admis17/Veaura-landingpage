@@ -16,6 +16,8 @@ export interface LanyardMember {
   team?: string;
   /** Portrait, cropped to a circle. A square image works best. */
   image: string;
+  /** Drawn in the front circle instead of the portrait. */
+  medallion?: React.ReactNode;
   /** One or two sentences printed on the back. */
   bio?: string;
   /** Short chips on the back such as "Design systems" or "Since 2021". */
@@ -327,10 +329,14 @@ const BadgeFaces = React.memo(function BadgeFaces({ item, tone }: { item: Lanyar
       <span data-face="front" className="absolute inset-0 flex flex-col items-center overflow-hidden rounded-[0.85em] border border-border bg-card px-[0.8em] pb-[0.7em] text-card-foreground [backface-visibility:hidden]" style={{ transform: "translateZ(1px)" }}>
         <Band tone={tone} tall />
         <Hole />
-        <span className="relative mt-[2.05em] block size-[5.3em] shrink-0 rounded-full bg-card p-[0.2em]" style={{ boxShadow: "0 0.15em 0.5em color-mix(in oklab, var(--color-foreground) 22%, transparent)" }}>
+        <span className={`relative mt-[1.75em] block shrink-0 rounded-full bg-card ${item.medallion ? "size-[6.4em] p-[0.12em]" : "size-[5.3em] p-[0.2em]"}`} style={{ boxShadow: "0 0.15em 0.5em color-mix(in oklab, var(--color-foreground) 22%, transparent)" }}>
           <span className="relative block size-full overflow-hidden rounded-full bg-muted">
-            <Silhouette />
-            {!failed && <img src={item.image} alt="" draggable={false} decoding="async" onError={() => setFailed(true)} className="pointer-events-none absolute inset-0 block size-full select-none object-cover" />}
+            {item.medallion ?? (
+              <>
+                <Silhouette />
+                {!failed && <img src={item.image} alt="" draggable={false} decoding="async" onError={() => setFailed(true)} className="pointer-events-none absolute inset-0 block size-full select-none object-cover" />}
+              </>
+            )}
           </span>
         </span>
         <span className="flex w-full flex-1 flex-col items-center justify-center gap-[0.15em] pt-[0.55em]">
