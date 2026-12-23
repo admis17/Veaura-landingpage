@@ -114,6 +114,15 @@
   overflow: visible;
 }
 
+/* the menu stays out of sight until the preloader has gone */
+.site-nav {
+  transition: opacity 0.4s, visibility 0.4s;
+}
+html:has(.vm-splash) .site-nav {
+  opacity: 0;
+  visibility: hidden;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .vm-splash {
     display: none;

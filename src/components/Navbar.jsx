@@ -121,7 +121,7 @@ export default function Navbar() {
 
   return (
     <>
-    <header className="pointer-events-none fixed inset-x-0 z-50" style={{ top: 14 }}>
+    <header className="site-nav pointer-events-none fixed inset-x-0 z-50" style={{ top: 14 }}>
       <div className="pointer-events-none flex justify-center px-4">
         <nav
           onMouseEnter={() => setHovered(true)}
@@ -236,7 +236,7 @@ function AssistiveTouch({ onNavigate }) {
   return (
     <>
       {open && <div aria-hidden="true" className="fixed inset-0 z-40 nav:hidden" onClick={() => setOpen(false)} />}
-      <div className="fixed bottom-5 right-4 z-50 flex flex-col items-end gap-3 nav:hidden">
+      <div className="site-nav fixed bottom-5 right-4 z-50 flex flex-col items-end gap-3 nav:hidden">
         <AnimatePresence>
         {open && (
           <motion.div
